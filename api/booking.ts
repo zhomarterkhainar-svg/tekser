@@ -1,0 +1,33 @@
+import data from '../src/data/test-data.json' with { type: 'json' };
+import ru from '../src/locales/ru.json' with { type: 'json' };
+import { CODE_PATTERN, telegramHandler } from './_shared.js';
+
+const texts: Record<string, string> = ru;
+
+// Казахстан живёт по UTC+5. Знак в названии зоны Etc/GMT обратный.
+const time = new Intl.DateTimeFormat('ru', {
+  day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'Etc/GMT-5',
+});
+
+/** Собирает сообщение только из наших справочников: чужой текст в чат не попадёт. */
+export function bookingText(body: Record<string, unknown>, now = new Date()): string | null {
+  const { code, mentorId, slotId, questionKey, lang } = body;
+  const mentor = data.mentors.find((m) => m.id === mentorId && m.verified);
+  const slot = data.slots.find((s) => s.id === slotId && s.mentorId === mentorId);
+
+  if (typeof code !== 'string' || !CODE_PATTERN.test(code)) return null;
+  if (typeof questionKey !== 'string' || !questionKey.startsWith('question.')) return null;
+  if (lang !== 'kk' && lang !== 'ru') return null;
+  const question = texts[questionKey];
+  if (!mentor || !slot || !question || new Date(slot.startsAt) <= now) return null;
+
+  return [
+    `Новая запись ${code}${mentor.isTest ? ' (тестовый наставник)' : ''}`,
+    `Кто: ${texts[mentor.titleKey]}`,
+    `Когда: ${time.format(new Date(slot.startsAt))}`,
+    `Вопрос: ${question}`,
+    `Язык: ${lang === 'kk' ? 'казахский' : 'русский'}`,
+  ].join('\n');
+}
+
+export default telegramHandler((body) => bookingText(body));

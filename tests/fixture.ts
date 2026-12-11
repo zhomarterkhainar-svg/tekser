@@ -10,7 +10,7 @@ export const side = (salaryStart: number, salaryExperienced: number, vacancies: 
   salaryStart, salaryExperienced, vacancies,
 });
 
-export const answers: Answers = { reason: 'salary', field: 'it', homeHousing: 'family' };
+export const answers: Answers = { reason: 'salary', field: 'it', housing: 'rent' };
 
 /** Круглые числа, чтобы ожидания в тестах считались в уме. */
 export const data: Dataset = {

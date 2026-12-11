@@ -3,7 +3,7 @@ import type {
   Answers,
   CareerPath,
   Dataset,
-  HomeHousing,
+  Housing,
   LivingCosts,
   PathSide,
   ReasonCheck,
@@ -17,8 +17,8 @@ export const CLOSE_GAP = 0.15;
 /** Причины, которые можно проверить цифрами. Остальные проверяет разговор. */
 const MEASURABLE: ReasonId[] = ['growth', 'jobs', 'salary'];
 
-export function monthlyCosts(costs: LivingCosts, housing: HomeHousing): number {
-  const rent = housing === 'rent' ? costs.rent : 0;
+export function monthlyCosts(costs: LivingCosts, housing: Housing): number {
+  const rent = housing === 'shared' ? costs.rent / 2 : costs.rent;
   return rent + costs.food + costs.transport + costs.other;
 }
 
@@ -61,8 +61,8 @@ export function checkReason(reason: ReasonId, answers: Answers, data: Dataset): 
   } else {
     // salary: что остаётся в начале карьеры, growth: что остаётся через 5 лет.
     const key = reason === 'salary' ? 'salaryStart' : 'salaryExperienced';
-    home = average(paths.map((p) => p.home[key])) - monthlyCosts(data.home.costs, answers.homeHousing);
-    city = average(paths.map((p) => p.city[key])) - monthlyCosts(data.city.costs, 'rent');
+    home = average(paths.map((p) => p.home[key])) - monthlyCosts(data.home.costs, answers.housing);
+    city = average(paths.map((p) => p.city[key])) - monthlyCosts(data.city.costs, answers.housing);
   }
 
   const gap = relativeGap(home, city);
@@ -70,8 +70,8 @@ export function checkReason(reason: ReasonId, answers: Answers, data: Dataset): 
 }
 
 export function analyze(answers: Answers, data: Dataset): Analysis {
-  const homeCosts = monthlyCosts(data.home.costs, answers.homeHousing);
-  const cityCosts = monthlyCosts(data.city.costs, 'rent');
+  const homeCosts = monthlyCosts(data.home.costs, answers.housing);
+  const cityCosts = monthlyCosts(data.city.costs, answers.housing);
 
   const measured = MEASURABLE.map((reason) => checkReason(reason, answers, data))
     .filter((check) => check.gap !== null)

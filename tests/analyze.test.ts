@@ -4,9 +4,9 @@ import { analyze } from '../src/logic';
 import { answers, data, path, side } from './fixture';
 
 describe('расходы', () => {
-  it('без аренды, если живёт с семьёй', () => {
-    expect(monthlyCosts(data.home.costs, 'family')).toBe(50);
+  it('вдвоём аренда делится пополам', () => {
     expect(monthlyCosts(data.home.costs, 'rent')).toBe(100);
+    expect(monthlyCosts(data.home.costs, 'shared')).toBe(75);
   });
 });
 
@@ -20,18 +20,18 @@ describe('relativeGap', () => {
 
 describe('checkReason', () => {
   it('зарплата: сравнивает остаток после расходов, а не саму зарплату', () => {
-    // Дома 200 - 50 = 150, в Астане 300 - 200 = 100.
-    expect(checkReason('salary', answers, data)).toMatchObject({ home: 150, city: 100, verdict: 'homeStronger' });
+    // В Семее 200 - 100, в Астане 300 - 200: зарплаты разные, остаток одинаковый.
+    expect(checkReason('salary', answers, data)).toMatchObject({ home: 100, city: 100, verdict: 'close' });
   });
 
   it('ответ о жилье меняет вывод', () => {
-    // С арендой дома остаётся 200 - 100 = 100, столько же, сколько в Астане.
-    const check = checkReason('salary', { ...answers, homeHousing: 'rent' }, data);
-    expect(check).toMatchObject({ home: 100, city: 100, verdict: 'close' });
+    // Вдвоём: в Семее 200 - 75, в Астане 300 - 150.
+    const check = checkReason('salary', { ...answers, housing: 'shared' }, data);
+    expect(check).toMatchObject({ home: 125, city: 150, verdict: 'cityStronger' });
   });
 
   it('рост: берёт зарплату опытного специалиста', () => {
-    expect(checkReason('growth', answers, data)).toMatchObject({ home: 250, city: 500, verdict: 'cityStronger' });
+    expect(checkReason('growth', answers, data)).toMatchObject({ home: 200, city: 500, verdict: 'cityStronger' });
   });
 
   it('работа: считает вакансии на 10 000 жителей', () => {
@@ -51,7 +51,7 @@ describe('checkReason', () => {
 
 describe('analyze', () => {
   it('находит самый слабый довод за переезд', () => {
-    // jobs: -0,5; salary: -0,33; growth: +0,5.
+    // jobs: -0,5; salary: 0; growth: +0,6.
     const result = analyze({ ...answers, reason: 'growth' }, data);
     expect(result.main.reason).toBe('growth');
     expect(result.weakest?.reason).toBe('jobs');
