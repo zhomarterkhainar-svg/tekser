@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./node_modules/**)",
+      "Read(./.git/**)",
+      "Read(./dist/**)",
+      "Read(./package-lock.json)",
+      "Read(./.env)",
+      "Read(./.env.*)"
+    ]
+  }
+}

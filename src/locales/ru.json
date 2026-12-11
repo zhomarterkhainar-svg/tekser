@@ -1,0 +1,67 @@
+{
+  "app.title": "Тексер",
+  "app.tagline": "Проверь причину, по которой не хочешь возвращаться",
+  "app.switchLang": "Қазақша",
+  "app.testData": "Это тестовые данные для демонстрации, не настоящая статистика.",
+
+  "place.home": "Родной город",
+  "place.city": "Астана",
+
+  "reason.growth": "Негде расти",
+  "reason.jobs": "Мало работы",
+  "reason.salary": "Низкие зарплаты",
+  "reason.bigCity": "Привык к большому городу",
+  "reason.infrastructure": "Слабая инфраструктура",
+
+  "field.it": "IT",
+  "field.health": "Медицина",
+  "field.education": "Образование",
+  "field.engineering": "Инженерия и производство",
+
+  "housing.family": "Буду жить с семьёй",
+  "housing.rent": "Буду снимать жильё",
+
+  "verdict.homeStronger": "По нашим данным, в родном городе с этим лучше",
+  "verdict.close": "По нашим данным, разница небольшая",
+  "verdict.cityStronger": "По нашим данным, в Астане с этим лучше",
+  "verdict.askPerson": "Цифрами это не проверить. Лучше спросить того, кто там живёт",
+  "verdict.noData": "Данных пока нет",
+
+  "match.sameReason": "Может рассказать о твоей причине",
+  "match.sameField": "Работает в твоей сфере",
+
+  "mentor.engineer": "Инженер на производстве",
+  "mentor.doctor": "Врач",
+  "mentor.teacher": "Учитель",
+  "mentor.developer": "Разработчик на удалёнке",
+  "mentor.entrepreneur": "Предприниматель",
+
+  "path.itSupport": "Специалист техподдержки",
+  "path.webDeveloper": "Веб-разработчик",
+  "path.schoolItTeacher": "Учитель информатики",
+  "path.nurse": "Медсестра или медбрат",
+  "path.therapist": "Терапевт",
+  "path.labTechnician": "Лаборант",
+  "path.primaryTeacher": "Учитель начальных классов",
+  "path.mathTeacher": "Учитель математики",
+  "path.kindergartenTeacher": "Воспитатель детского сада",
+  "path.electrician": "Электрик",
+  "path.mechanic": "Механик",
+  "path.processEngineer": "Инженер-технолог",
+
+  "question.growth.1": "Как изменилась ваша работа за последние пять лет?",
+  "question.growth.2": "До какой должности здесь можно дорасти?",
+  "question.growth.3": "Чему вы не смогли научиться в этом городе?",
+  "question.jobs.1": "Как вы нашли эту работу?",
+  "question.jobs.2": "Кого в вашей сфере здесь не хватает?",
+  "question.jobs.3": "Сколько времени выпускник ищет здесь первую работу?",
+  "question.salary.1": "На что хватает зарплаты новичка в вашей сфере?",
+  "question.salary.2": "Как растёт доход через несколько лет?",
+  "question.salary.3": "Есть ли здесь способы подработать?",
+  "question.bigCity.1": "Чего вам здесь не хватает после большого города?",
+  "question.bigCity.2": "Что здесь удобнее, чем в большом городе?",
+  "question.bigCity.3": "Как вы проводите свободное время?",
+  "question.infrastructure.1": "Что в городе изменилось за последние годы?",
+  "question.infrastructure.2": "За чем вам приходится ездить в другой город?",
+  "question.infrastructure.3": "Что больше всего мешает в обычный день?"
+}

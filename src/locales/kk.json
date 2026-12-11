@@ -1,0 +1,67 @@
+{
+  "app.title": "Тексер",
+  "app.tagline": "Туған жеріңе неге оралғың келмейтінін тексеріп көр",
+  "app.switchLang": "Русский",
+  "app.testData": "Бұл көрсетуге арналған сынақ деректері, нақты статистика емес.",
+
+  "place.home": "Туған қала",
+  "place.city": "Астана",
+
+  "reason.growth": "Өсетін мүмкіндік жоқ",
+  "reason.jobs": "Жұмыс аз",
+  "reason.salary": "Жалақы төмен",
+  "reason.bigCity": "Үлкен қалаға үйреніп қалдым",
+  "reason.infrastructure": "Инфрақұрылым нашар",
+
+  "field.it": "IT",
+  "field.health": "Медицина",
+  "field.education": "Білім беру",
+  "field.engineering": "Инженерия және өндіріс",
+
+  "housing.family": "Отбасыммен тұрамын",
+  "housing.rent": "Пәтер жалдаймын",
+
+  "verdict.homeStronger": "Біздің деректер бойынша, туған қалада бұл жағынан жақсырақ",
+  "verdict.close": "Біздің деректер бойынша, айырмашылық аз",
+  "verdict.cityStronger": "Біздің деректер бойынша, Астанада бұл жағынан жақсырақ",
+  "verdict.askPerson": "Мұны санмен тексеру мүмкін емес. Сонда тұратын адамнан сұраған дұрыс",
+  "verdict.noData": "Әзірге дерек жоқ",
+
+  "match.sameReason": "Сенің себебің туралы айтып бере алады",
+  "match.sameField": "Сен таңдаған салада жұмыс істейді",
+
+  "mentor.engineer": "Өндірістегі инженер",
+  "mentor.doctor": "Дәрігер",
+  "mentor.teacher": "Мұғалім",
+  "mentor.developer": "Қашықтан жұмыс істейтін әзірлеуші",
+  "mentor.entrepreneur": "Кәсіпкер",
+
+  "path.itSupport": "Техникалық қолдау маманы",
+  "path.webDeveloper": "Веб-әзірлеуші",
+  "path.schoolItTeacher": "Информатика мұғалімі",
+  "path.nurse": "Мейіргер",
+  "path.therapist": "Терапевт",
+  "path.labTechnician": "Зертханашы",
+  "path.primaryTeacher": "Бастауыш сынып мұғалімі",
+  "path.mathTeacher": "Математика мұғалімі",
+  "path.kindergartenTeacher": "Балабақша тәрбиешісі",
+  "path.electrician": "Электрик",
+  "path.mechanic": "Механик",
+  "path.processEngineer": "Инженер-технолог",
+
+  "question.growth.1": "Соңғы бес жылда жұмысыңыз қалай өзгерді?",
+  "question.growth.2": "Мұнда қандай лауазымға дейін өсуге болады?",
+  "question.growth.3": "Бұл қалада нені үйрене алмадыңыз?",
+  "question.jobs.1": "Бұл жұмысты қалай таптыңыз?",
+  "question.jobs.2": "Сіздің салада мұнда қандай мамандар жетіспейді?",
+  "question.jobs.3": "Түлек мұнда алғашқы жұмысын қанша уақыт іздейді?",
+  "question.salary.1": "Сіздің салада жаңа маманның жалақысы неге жетеді?",
+  "question.salary.2": "Бірнеше жылдан кейін табыс қалай өседі?",
+  "question.salary.3": "Мұнда қосымша табыс табуға бола ма?",
+  "question.bigCity.1": "Үлкен қаладан кейін мұнда сізге не жетіспейді?",
+  "question.bigCity.2": "Үлкен қалаға қарағанда мұнда не ыңғайлы?",
+  "question.bigCity.3": "Бос уақытыңызды қалай өткізесіз?",
+  "question.infrastructure.1": "Соңғы жылдары қалада не өзгерді?",
+  "question.infrastructure.2": "Не үшін басқа қалаға баруға тура келеді?",
+  "question.infrastructure.3": "Күнделікті өмірде не көбірек кедергі келтіреді?"
+}
