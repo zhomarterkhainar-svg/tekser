@@ -25,7 +25,7 @@
 - Изменены подписи `verdict.homeStronger` («в Семее»). `app.tagline` удалён: его заменил `questions.subtitle`.
 
 ## Вычитать носителю казахского
-Весь `src/locales/kk.json`, особенно: `questions.*`, `check.basis.*`, `check.costsNote`, `check.weakest`, `mentor.test`, `result.keep`, `report.*`.
+Claude один раз перечитал и поправил `src/locales/kk.json`, но носитель его ещё не вычитывал. Особенно проверить: `questions.*`, `check.basis.*`, `check.costsNote`, `check.weakest`, `mentor.test`, `result.keep`, `report.*`.
 
 ## За что отвечает каждый файл
 - `src/App.tsx`: помнит язык, ответы и текущий экран, переключает экраны.
