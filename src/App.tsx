@@ -50,7 +50,6 @@ export function App() {
       return (
         <Check
           answers={answers as Answers}
-          lang={lang}
           t={t}
           onNext={() => setScreen('mentors')}
           onBack={() => setScreen('housing')}

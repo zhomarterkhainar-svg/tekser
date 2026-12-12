@@ -13,14 +13,32 @@ export function translator(lang: Lang): T {
     (dictionary[key] ?? key).replace(/\{(\w+)\}/g, (_, name: string) => String(vars[name] ?? ''));
 }
 
+// В части браузеров нет казахского формата: вместо месяца выходит «M12».
+// Поэтому числа пишем по русским правилам (в казахском они такие же), а даты по-казахски собираем сами.
+const KK_MONTHS = [
+  'қаңтар', 'ақпан', 'наурыз', 'сәуір', 'мамыр', 'маусым',
+  'шілде', 'тамыз', 'қыркүйек', 'қазан', 'қараша', 'желтоқсан',
+];
+const KK_DAYS = ['жексенбі', 'дүйсенбі', 'сейсенбі', 'сәрсенбі', 'бейсенбі', 'жұма', 'сенбі'];
+
+export function number(value: number): string {
+  return new Intl.NumberFormat('ru', { maximumFractionDigits: 1 }).format(value);
+}
+
 /** 180000 → «180 000 ₸». Intl для ru пишет «KZT», поэтому знак ставим сами. */
-export function money(value: number, lang: Lang): string {
-  return `${new Intl.NumberFormat(lang, { maximumFractionDigits: 0 }).format(value)} ₸`;
+export function money(value: number): string {
+  return `${number(Math.round(value))} ₸`;
 }
 
 /** Время встречи по Казахстану: UTC+5. Знак в названии зоны Etc/GMT обратный. */
 export function meetingTime(iso: string, lang: Lang): string {
-  return new Intl.DateTimeFormat(lang, {
+  if (lang === 'kk') {
+    // Сдвигаем на 5 часов и читаем как UTC: получается время Казахстана.
+    const local = new Date(Date.parse(iso) + 5 * 60 * 60 * 1000);
+    const clock = local.toISOString().slice(11, 16);
+    return `${local.getUTCDate()} ${KK_MONTHS[local.getUTCMonth()]}, ${KK_DAYS[local.getUTCDay()]}, ${clock}`;
+  }
+  return new Intl.DateTimeFormat('ru', {
     weekday: 'long',
     day: 'numeric',
     month: 'long',

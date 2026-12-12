@@ -1,26 +1,22 @@
 import { Bridge } from '../components/Bridge';
 import { MainButton, TextButton } from '../components/Buttons';
 import { dataset } from '../data';
-import { money, type T } from '../locales';
+import { money, number, type T } from '../locales';
 import { analyze } from '../logic';
-import type { Answers, Lang, PathSide } from '../types';
+import type { Answers, PathSide } from '../types';
 
 interface CheckProps {
   answers: Answers;
-  lang: Lang;
   t: T;
   onNext: () => void;
   onBack: () => void;
 }
 
 /** Проверка причины цифрами: мост, вердикт и три профессии. */
-export function Check({ answers, lang, t, onNext, onBack }: CheckProps) {
+export function Check({ answers, t, onNext, onBack }: CheckProps) {
   const { main, weakest, paths } = analyze(answers, dataset);
   // Вакансии считаются на 10 000 жителей, остальное в тенге.
-  const format = (value: number) =>
-    main.reason === 'jobs'
-      ? new Intl.NumberFormat(lang, { maximumFractionDigits: 1 }).format(value)
-      : money(value, lang);
+  const format = main.reason === 'jobs' ? number : money;
 
   return (
     <>
@@ -58,18 +54,18 @@ export function Check({ answers, lang, t, onNext, onBack }: CheckProps) {
         <ul class="mt-4 border-t border-ice">
           {paths.map(({ path, homeLeft, cityLeft }) => (
             <li key={path.id} class="border-b border-ice py-3">
-              <table class="w-full text-[15px] tabular-nums">
+              <table class="w-full table-fixed text-[15px] tabular-nums">
                 <caption class="mb-2 text-left text-[17px] font-semibold">{t(path.titleKey)}</caption>
                 <thead>
                   <tr>
-                    <td />
+                    <td class="w-[26%]" />
                     <th scope="col" class="text-right font-normal">{t('check.salary')}</th>
                     <th scope="col" class="text-right font-normal">{t('check.left')}</th>
                   </tr>
                 </thead>
                 <tbody>
-                  <Side name={t(dataset.home.nameKey)} side={path.home} left={homeLeft} lang={lang} t={t} />
-                  <Side name={t(dataset.city.nameKey)} side={path.city} left={cityLeft} lang={lang} t={t} />
+                  <Side name={t(dataset.home.nameKey)} side={path.home} left={homeLeft} t={t} />
+                  <Side name={t(dataset.city.nameKey)} side={path.city} left={cityLeft} t={t} />
                 </tbody>
               </table>
             </li>
@@ -95,19 +91,18 @@ interface SideProps {
   name: string;
   side: PathSide | null;
   left: number | null;
-  lang: Lang;
   t: T;
 }
 
 /** Строка одного города. Если данных нет, так и пишем. */
-function Side({ name, side, left, lang, t }: SideProps) {
+function Side({ name, side, left, t }: SideProps) {
   return (
     <tr>
       <th scope="row" class="text-left font-normal">{name}</th>
       {side && left !== null ? (
         <>
-          <td class="whitespace-nowrap text-right">{money(side.salaryStart, lang)}</td>
-          <td class="whitespace-nowrap text-right font-semibold">{money(left, lang)}</td>
+          <td class="whitespace-nowrap text-right">{money(side.salaryStart)}</td>
+          <td class="whitespace-nowrap text-right font-semibold">{money(left)}</td>
         </>
       ) : (
         <td colSpan={2} class="text-right">{t('check.noPath')}</td>
