@@ -3,11 +3,17 @@
 @tailwind utilities;
 
 body {
-  @apply bg-white text-[17px] text-ink;
+  @apply bg-mist text-[17px] text-ink;
 }
 
-button:focus-visible {
-  outline: 3px solid #1b6b7f;
+/* Белая карточка на сером фоне. Без тени: хватает рамки. */
+.card {
+  @apply rounded-xl border border-line bg-white;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #12323b;
   outline-offset: 2px;
 }
 
@@ -23,14 +29,15 @@ h1:focus {
   transform: scale(0.98);
 }
 
-/* Метка на мосту один раз едет из середины на своё место. */
-.marker {
-  animation: marker-go 600ms ease-out;
+/* Полоса сравнения один раз вырастает слева направо. */
+.bar {
+  transform-origin: left;
+  animation: bar-grow 200ms ease-out;
 }
 
-@keyframes marker-go {
+@keyframes bar-grow {
   from {
-    transform: translateX(0);
+    transform: scaleX(0);
   }
 }
 
@@ -43,7 +50,7 @@ h1:focus {
     transform: none;
   }
 
-  .marker {
+  .bar {
     animation: none;
   }
 }
