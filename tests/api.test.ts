@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import booking, { bookingText } from '../api/booking';
 import report, { reportText } from '../api/report';
 import { dataset } from '../src/data';
-import { buildBooking, questionKeys, sendBooking } from '../src/logic';
+import { bookMeeting, buildBooking, questionKeys, sendBooking } from '../src/logic';
 
 const now = new Date('2026-12-14T12:00:00+05:00');
 const slot = dataset.slots[0]!;
@@ -100,6 +100,49 @@ describe('обработчик', () => {
   it('без настроек отвечает 503, а не притворяется, что отправил', async () => {
     vi.stubEnv('TELEGRAM_BOT_TOKEN', '');
     expect((await booking.fetch(post(JSON.stringify(valid)))).status).toBe(503);
+  });
+});
+
+describe('ссылка на встречу', () => {
+  const mentor = dataset.mentors.find((m) => m.id === slot.mentorId)!;
+  const book = async () => {
+    const response = await booking.fetch(post(JSON.stringify(valid)));
+    return { status: response.status, body: await response.json() };
+  };
+
+  beforeEach(() => {
+    vi.stubGlobal('fetch', vi.fn().mockImplementation(async () => new Response('{}')));
+    vi.stubEnv('MEETING_URL', 'https://meet.example/room');
+  });
+  afterEach(() => {
+    mentor.isTest = true;
+  });
+
+  it('с тестовым наставником ссылки нет: встречи не будет', async () => {
+    expect(await book()).toEqual({ status: 200, body: { ok: true, joinUrl: null } });
+  });
+
+  it('с настоящим наставником студент получает ссылку', async () => {
+    mentor.isTest = false;
+    expect(await book()).toEqual({ status: 200, body: { ok: true, joinUrl: 'https://meet.example/room' } });
+  });
+
+  it.each(['', 'http://meet.example', 'javascript:alert(1)'])('без правильной ссылки запись не принимается: "%s"', async (url) => {
+    mentor.isTest = false;
+    vi.stubEnv('MEETING_URL', url);
+    expect(await book()).toEqual({ status: 503, body: { ok: false } });
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
+  it('не выдаётся, если сообщение не дошло до координатора', async () => {
+    mentor.isTest = false;
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response('', { status: 500 })));
+    expect(await book()).toEqual({ status: 502, body: { ok: false } });
+  });
+
+  it('доходит до браузера', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(Response.json({ ok: true, joinUrl: 'https://meet.example/room' })));
+    expect(await bookMeeting(valid)).toEqual({ result: 'sent', joinUrl: 'https://meet.example/room' });
   });
 });
 

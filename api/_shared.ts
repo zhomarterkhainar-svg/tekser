@@ -2,7 +2,8 @@
 
 export const CODE_PATTERN = /^TKS-[2-9A-HJKMNP-Z]{4}$/;
 
-const reply = (status: number) => Response.json({ ok: status === 200 }, { status });
+const reply = (status: number, extra: object = {}) =>
+  Response.json({ ok: status === 200, ...extra }, { status });
 
 async function sendToTelegram(text: string): Promise<number> {
   const token = process.env.TELEGRAM_BOT_TOKEN;
@@ -27,15 +28,30 @@ async function sendToTelegram(text: string): Promise<number> {
   return 502;
 }
 
-/** toText возвращает null, если в запросе что-то не так. */
-export function telegramHandler(toText: (body: Record<string, unknown>) => string | null) {
+type Body = Record<string, unknown>;
+
+/**
+ * toText возвращает null, если в запросе что-то не так.
+ * toExtra добавляет поля в успешный ответ, null значит «сервер не настроен».
+ */
+export function telegramHandler(
+  toText: (body: Body) => string | null,
+  toExtra: (body: Body) => object | null = () => ({}),
+) {
   return {
     async fetch(request: Request): Promise<Response> {
       if (request.method !== 'POST') return reply(405);
       const body: unknown = await request.json().catch(() => null);
       if (typeof body !== 'object' || body === null) return reply(400);
-      const text = toText(body as Record<string, unknown>);
-      return reply(text === null ? 400 : await sendToTelegram(text));
+      const text = toText(body as Body);
+      if (text === null) return reply(400);
+      const extra = toExtra(body as Body);
+      if (extra === null) {
+        console.error('Не задан MEETING_URL');
+        return reply(503);
+      }
+      const status = await sendToTelegram(text);
+      return reply(status, status === 200 ? extra : {});
     },
   };
 }

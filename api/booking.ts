@@ -30,4 +30,16 @@ export function bookingText(body: Record<string, unknown>, now = new Date()): st
   ].join('\n');
 }
 
-export default telegramHandler((body) => bookingText(body));
+/**
+ * Ссылку на групповую встречу знает только сервер: в открытом репозитории её увидел бы посторонний.
+ * С тестовым наставником встречи не будет, поэтому и ссылки нет.
+ * Настоящая встреча без ссылки: null, запись не принимаем, иначе студенту некуда прийти.
+ */
+export function meetingInfo({ mentorId }: Record<string, unknown>): { joinUrl: string | null } | null {
+  const mentor = data.mentors.find((m) => m.id === mentorId);
+  if (mentor?.isTest) return { joinUrl: null };
+  const joinUrl = process.env.MEETING_URL;
+  return joinUrl?.startsWith('https://') ? { joinUrl } : null;
+}
+
+export default telegramHandler((body) => bookingText(body), meetingInfo);
