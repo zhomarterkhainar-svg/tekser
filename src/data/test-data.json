@@ -1,7 +1,7 @@
 {
   "home": {
     "nameKey": "place.home",
-    "population": 70000,
+    "population": 314000,
     "costs": {
       "rent": 90000,
       "food": 70000,
@@ -37,7 +37,7 @@
       "home": {
         "salaryStart": 180000,
         "salaryExperienced": 300000,
-        "vacancies": 4
+        "vacancies": 18
       },
       "city": {
         "salaryStart": 250000,
@@ -57,7 +57,7 @@
       "home": {
         "salaryStart": 250000,
         "salaryExperienced": 600000,
-        "vacancies": 1
+        "vacancies": 4
       },
       "city": {
         "salaryStart": 350000,
@@ -93,7 +93,7 @@
       "home": {
         "salaryStart": 200000,
         "salaryExperienced": 300000,
-        "vacancies": 14
+        "vacancies": 63
       },
       "city": {
         "salaryStart": 240000,
@@ -113,7 +113,7 @@
       "home": {
         "salaryStart": 350000,
         "salaryExperienced": 550000,
-        "vacancies": 9
+        "vacancies": 40
       },
       "city": {
         "salaryStart": 380000,
@@ -133,7 +133,7 @@
       "home": {
         "salaryStart": 190000,
         "salaryExperienced": 280000,
-        "vacancies": 4
+        "vacancies": 18
       },
       "city": {
         "salaryStart": 230000,
@@ -153,7 +153,7 @@
       "home": {
         "salaryStart": 250000,
         "salaryExperienced": 400000,
-        "vacancies": 12
+        "vacancies": 54
       },
       "city": {
         "salaryStart": 270000,
@@ -173,7 +173,7 @@
       "home": {
         "salaryStart": 260000,
         "salaryExperienced": 430000,
-        "vacancies": 8
+        "vacancies": 36
       },
       "city": {
         "salaryStart": 290000,
@@ -193,7 +193,7 @@
       "home": {
         "salaryStart": 180000,
         "salaryExperienced": 260000,
-        "vacancies": 10
+        "vacancies": 45
       },
       "city": {
         "salaryStart": 220000,
@@ -213,7 +213,7 @@
       "home": {
         "salaryStart": 280000,
         "salaryExperienced": 450000,
-        "vacancies": 16
+        "vacancies": 72
       },
       "city": {
         "salaryStart": 300000,
@@ -233,7 +233,7 @@
       "home": {
         "salaryStart": 260000,
         "salaryExperienced": 420000,
-        "vacancies": 12
+        "vacancies": 54
       },
       "city": {
         "salaryStart": 290000,
@@ -253,7 +253,7 @@
       "home": {
         "salaryStart": 320000,
         "salaryExperienced": 600000,
-        "vacancies": 6
+        "vacancies": 27
       },
       "city": {
         "salaryStart": 340000,

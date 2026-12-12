@@ -2,18 +2,21 @@
 
 export type Lang = 'kk' | 'ru';
 
-/** Почему школьник не планирует возвращаться. */
+/** Главная причина, по которой студент не хочет оставаться в Семее. */
 export type ReasonId = 'growth' | 'jobs' | 'salary' | 'bigCity' | 'infrastructure';
 
 export type FieldId = 'it' | 'health' | 'education' | 'engineering';
 
-/** Где он будет жить, если вернётся: у семьи аренды нет. */
-export type HomeHousing = 'family' | 'rent';
+/**
+ * Как он будет жить после учёбы: снимать один или вдвоём.
+ * Общежития здесь нет: оно заканчивается вместе с учёбой.
+ */
+export type Housing = 'rent' | 'shared';
 
 export interface Answers {
   reason: ReasonId;
   field: FieldId;
-  homeHousing: HomeHousing;
+  housing: Housing;
 }
 
 // ---------- Данные (src/data) ----------
@@ -69,7 +72,7 @@ export interface Mentor {
   isTest: boolean;
 }
 
-/** Групповая онлайн-встреча, которую наставник подтвердил заранее. */
+/** Групповая встреча, которую наставник подтвердил заранее. */
 export interface Slot {
   id: string;
   mentorId: string;
@@ -78,6 +81,7 @@ export interface Slot {
 }
 
 export interface Dataset {
+  /** home: Семей, city: Астана. */
   home: Place;
   city: Place;
   paths: CareerPath[];
@@ -112,7 +116,7 @@ export interface PathResult {
 
 export interface Analysis {
   paths: PathResult[];
-  /** Проверка причины, которую выбрал сам школьник. */
+  /** Проверка причины, которую выбрал сам студент. */
   main: ReasonCheck;
   /** Довод за переезд, который данные поддерживают слабее всего. */
   weakest: ReasonCheck | null;
@@ -135,3 +139,18 @@ export interface Booking {
   questionKey: string;
   lang: Lang;
 }
+
+export type ReportKind = 'unsafe' | 'rude' | 'noShow' | 'other';
+
+/** Жалоба на встречу. Код необязателен: пожаловаться можно и без записи. */
+export interface Report {
+  kind: ReportKind;
+  code?: string;
+}
+
+/**
+ * sent: сообщение дошло до чата координатора.
+ * rejected: повтор не поможет, нужно выбрать другое время.
+ * failed: сеть или сервер, можно нажать ещё раз.
+ */
+export type SendResult = 'sent' | 'rejected' | 'failed';

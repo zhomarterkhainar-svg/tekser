@@ -57,7 +57,7 @@ describe('данные', () => {
     (now) => {
       for (const reason of reasons) {
         for (const field of fields) {
-          const answers = { reason, field, homeHousing: 'family' } as const;
+          const answers = { reason, field, housing: 'rent' } as const;
           expect(analyze(answers, dataset).paths).toHaveLength(3);
           expect(matchMentors(answers, dataset, new Date(now)).length, `${reason}/${field}`).toBeGreaterThan(0);
         }

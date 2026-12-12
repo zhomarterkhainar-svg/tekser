@@ -2,7 +2,7 @@ import type { Booking, Lang, ReasonId, Slot } from '../types';
 
 const QUESTIONS_PER_REASON = 3;
 
-/** Готовые вопросы вместо свободного текста: так школьник не отправит лишнего о себе. */
+/** Готовые вопросы вместо свободного текста: так студент не отправит лишнего о себе. */
 export function questionKeys(reason: ReasonId): string[] {
   return Array.from({ length: QUESTIONS_PER_REASON }, (_, i) => `question.${reason}.${i + 1}`);
 }

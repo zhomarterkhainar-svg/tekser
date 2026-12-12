@@ -1,3 +1,49 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+body {
+  @apply bg-white text-[17px] text-ink;
+}
+
+button:focus-visible {
+  outline: 3px solid #1b6b7f;
+  outline-offset: 2px;
+}
+
+h1:focus {
+  outline: none;
+}
+
+.press {
+  transition: transform 120ms;
+}
+
+.press:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+/* Метка на мосту один раз едет из середины на своё место. */
+.marker {
+  animation: marker-go 600ms ease-out;
+}
+
+@keyframes marker-go {
+  from {
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .press {
+    transition: none;
+  }
+
+  .press:active:not(:disabled) {
+    transform: none;
+  }
+
+  .marker {
+    animation: none;
+  }
+}
