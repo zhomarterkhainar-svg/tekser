@@ -27,7 +27,23 @@ export function number(value: number): string {
 
 /** 180000 → «180 000 ₸». Intl для ru пишет «KZT», поэтому знак ставим сами. */
 export function money(value: number): string {
-  return `${number(Math.round(value))} ₸`;
+  // Неразрывный пробел: знак тенге не уезжает на новую строку.
+  return `${number(Math.round(value))} ₸`;
+}
+
+/** До тысяч и без знака: −67 400 → «67 000 ₸». Слова «не хватает» добавляет экран. */
+export function thousands(value: number): string {
+  return money(Math.round(Math.abs(value) / 1000) * 1000);
+}
+
+/** 47 380 → «≈ 47 000 ₸». Знак ≈ одинаков в обоих языках, поэтому не в переводе. */
+export function about(value: number): string {
+  return `≈ ${thousands(value)}`;
+}
+
+/** «2026-12-12» → «12.12.2026». */
+export function shortDate(iso: string): string {
+  return iso.split('-').reverse().join('.');
 }
 
 /** Время встречи по Казахстану: UTC+5. Знак в названии зоны Etc/GMT обратный. */
