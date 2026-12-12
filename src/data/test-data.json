@@ -3,30 +3,32 @@
     "nameKey": "place.home",
     "population": 314000,
     "costs": {
-      "rent": 90000,
+      "rent": 150000,
       "food": 70000,
       "transport": 10000,
       "other": 30000
     },
     "source": {
       "isTest": true,
-      "label": "Тестовые данные команды",
-      "date": "2026-12-12"
+      "label": "Аренда: медиана объявлений Krisha.kz за однокомнатную. Остальное: тестовые данные команды",
+      "date": "2026-11-25",
+      "url": "https://finratings.kz/news/17804-arenda-kvartir-v-kazakhstane-podeshevela-gde-silnee-vsego-upali-tseny-v-noiabre/"
     }
   },
   "city": {
     "nameKey": "place.city",
     "population": 1500000,
     "costs": {
-      "rent": 200000,
+      "rent": 230000,
       "food": 90000,
       "transport": 15000,
       "other": 45000
     },
     "source": {
       "isTest": true,
-      "label": "Тестовые данные команды",
-      "date": "2026-12-12"
+      "label": "Аренда: медиана объявлений Krisha.kz за однокомнатную. Остальное: тестовые данные команды",
+      "date": "2026-11-25",
+      "url": "https://finratings.kz/news/17804-arenda-kvartir-v-kazakhstane-podeshevela-gde-silnee-vsego-upali-tseny-v-noiabre/"
     }
   },
   "paths": [

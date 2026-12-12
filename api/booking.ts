@@ -1,5 +1,6 @@
 import data from '../src/data/test-data.json' with { type: 'json' };
 import ru from '../src/locales/ru.json' with { type: 'json' };
+import { MIN_NOTICE_MS } from '../src/logic/match.js';
 import { CODE_PATTERN, telegramHandler } from './_shared.js';
 
 const texts: Record<string, string> = ru;
@@ -19,7 +20,9 @@ export function bookingText(body: Record<string, unknown>, now = new Date()): st
   if (typeof questionKey !== 'string' || !questionKey.startsWith('question.')) return null;
   if (lang !== 'kk' && lang !== 'ru') return null;
   const question = texts[questionKey];
-  if (!mentor || !slot || !question || new Date(slot.startsAt) <= now) return null;
+  if (!mentor || !slot || !question) return null;
+  // То же правило, что и на экране: страницу могли открыть давно.
+  if (new Date(slot.startsAt).getTime() - now.getTime() < MIN_NOTICE_MS) return null;
 
   return [
     `Новая запись ${code}${mentor.isTest ? ' (тестовый наставник)' : ''}`,
