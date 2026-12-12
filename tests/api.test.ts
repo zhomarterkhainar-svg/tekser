@@ -8,7 +8,9 @@ const now = new Date('2026-12-14T12:00:00+05:00');
 const slot = dataset.slots[0]!;
 const valid = { ...buildBooking(slot, questionKeys('growth')[0]!, 'kk'), code: 'TKS-2ABC' };
 
-const post = (body: string) => new Request('http://localhost/api', { method: 'POST', body });
+const json = { 'content-type': 'application/json' };
+const post = (body: string, headers: Record<string, string> = json) =>
+  new Request('http://localhost/api', { method: 'POST', body, headers });
 
 beforeEach(() => {
   vi.useFakeTimers({ now, toFake: ['Date'] });
@@ -57,8 +59,12 @@ describe('текст записи', () => {
     expect(bookingText({ ...valid, ...patch }, now)).toBeNull();
   });
 
-  it('отклоняет прошедшую встречу', () => {
-    expect(bookingText({ ...valid }, new Date(slot.startsAt))).toBeNull();
+  it('закрывает запись за час до встречи, как и экран', () => {
+    const start = new Date(slot.startsAt).getTime();
+    const hour = 60 * 60 * 1000;
+    expect(bookingText({ ...valid }, new Date(start - hour))).not.toBeNull();
+    expect(bookingText({ ...valid }, new Date(start - hour + 1))).toBeNull();
+    expect(bookingText({ ...valid }, new Date(start))).toBeNull();
   });
 });
 
@@ -91,6 +97,17 @@ describe('обработчик', () => {
     expect(fetch).not.toHaveBeenCalled();
   });
 
+  it('не принимает запись с чужого сайта: без JSON браузер не спрашивает разрешения', async () => {
+    const fetch = vi.fn();
+    vi.stubGlobal('fetch', fetch);
+    for (const type of ['text/plain', 'application/x-www-form-urlencoded', 'multipart/form-data']) {
+      expect((await booking.fetch(post(JSON.stringify(valid), { 'content-type': type }))).status).toBe(415);
+    }
+    // Предварительный запрос браузера тоже получает отказ.
+    expect((await booking.fetch(new Request('http://localhost/api', { method: 'OPTIONS' }))).status).toBe(405);
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
   it('сообщает о сбое, но не пишет токен в лог', async () => {
     vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('https://api.telegram.org/botsecret-token')));
     expect((await report.fetch(post('{"kind":"other"}'))).status).toBe(502);
@@ -100,6 +117,24 @@ describe('обработчик', () => {
   it('без настроек отвечает 503, а не притворяется, что отправил', async () => {
     vi.stubEnv('TELEGRAM_BOT_TOKEN', '');
     expect((await booking.fetch(post(JSON.stringify(valid)))).status).toBe(503);
+  });
+});
+
+describe('ограничение частоты', () => {
+  const from = (ip: string) => post(JSON.stringify(valid), { ...json, 'x-forwarded-for': ip });
+
+  it('после 10 сообщений в минуту отвечает 429, других не задевает, через минуту пускает снова', async () => {
+    const telegram = vi.fn().mockImplementation(async () => new Response('{}'));
+    vi.stubGlobal('fetch', telegram);
+    vi.setSystemTime(now.getTime() + 10 * 60_000);
+
+    for (let i = 0; i < 10; i++) expect((await booking.fetch(from('1.1.1.1'))).status).toBe(200);
+    expect((await booking.fetch(from('1.1.1.1'))).status).toBe(429);
+    expect(telegram).toHaveBeenCalledTimes(10);
+    expect((await booking.fetch(from('2.2.2.2'))).status).toBe(200);
+
+    vi.setSystemTime(now.getTime() + 11 * 60_000);
+    expect((await booking.fetch(from('1.1.1.1'))).status).toBe(200);
   });
 });
 

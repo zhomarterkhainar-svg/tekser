@@ -6,7 +6,7 @@ const WEIGHTS: Record<MatchReason, number> = { sameReason: 60, sameField: 40 };
 const MAX_MATCHES = 3;
 
 /** Записаться можно не позже чем за час до встречи. */
-const MIN_NOTICE_MS = 60 * 60 * 1000;
+export const MIN_NOTICE_MS = 60 * 60 * 1000;
 
 export function matchMentors(answers: Answers, data: Dataset, now: Date): MentorMatch[] {
   const time = (iso: string) => new Date(iso).getTime();
