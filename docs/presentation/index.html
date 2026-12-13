@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Тексер</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --ink: #12323b; --home: #0b6b6f; --city: #b4541a; --mist: #f3f6f6; --line: #d3dddf; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  section { width: 1280px; height: 720px; padding: 56px 72px 48px; background: var(--mist); position: relative; overflow: hidden; break-after: page; display: flex; flex-direction: column; }
+  section:last-child { break-after: auto; }
+  h1 { font-size: 42px; line-height: 1.15; letter-spacing: -0.01em; max-width: 1136px; }
+  p, li, td, th { font-size: 24px; line-height: 1.4; }
+  .body { flex: 1; margin-top: 32px; min-height: 0; }
+  .src { font-size: 14px; line-height: 1.4; color: #48636b; max-width: 1050px; }
+  .n { position: absolute; right: 72px; bottom: 44px; font-size: 14px; color: #48636b; }
+  .home { color: var(--home); } .city { color: var(--city); }
+  .cols { display: grid; gap: 40px; }
+  .big { font-size: 68px; font-weight: 700; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .big + p { margin-top: 12px; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--line); }
+  th, td { text-align: left; padding: 12px 18px; border-bottom: 1px solid var(--line); vertical-align: top; font-size: 21px; }
+  th { font-weight: 600; } tr:last-child td { border-bottom: 0; }
+  .num td:not(:first-child), .num th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
+  b, strong { font-weight: 700; }
+  ul { list-style: none; } li { padding: 11px 0; border-top: 1px solid var(--line); } li:first-child { border-top: 0; padding-top: 0; }
+  q { quotes: '«' '»'; }
+  .todo { background: #ffe08a; padding: 0 6px; }
+  .cover { background: var(--home); color: #fff; justify-content: space-between; }
+  .cover h1 { font-size: 128px; letter-spacing: -0.03em; line-height: 1; }
+  .cover p { font-size: 32px; line-height: 1.35; max-width: 900px; }
+  .cover .small { font-size: 22px; }
+  .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+  .shots img { width: 100%; height: 420px; object-fit: cover; object-position: top; border: 1px solid var(--line); border-radius: 12px; display: block; }
+  .shots p { margin-top: 14px; font-size: 20px; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <p class="small">Команда L0pht. YouthEra Hackathon 2026</p>
+  <div>
+    <h1>Тексер</h1>
+    <p style="margin-top:28px">Помогает студенту, который приехал учиться в Семей, проверить цифрами свою главную причину уехать и поговорить с тем, кто здесь работает.</p>
+  </div>
+  <p class="small">tekser-five.vercel.app. Без регистрации, на русском и казахском</p>
+</section>
+
+<section>
+  <h1>Область Абай теряет жителей, а молодые не видят, куда расти дома</h1>
+  <div class="body cols" style="grid-template-columns:1.15fr 1fr 1fr">
+    <div><div class="big city">3 904</div><p>на столько больше человек уехало из области Абай, чем приехало, за январь–июнь 2026</p></div>
+    <div><div class="big">57,4%</div><p>опрошенных школьников не планируют возвращаться в родной регион. Весь Казахстан, 2026</p></div>
+    <div><div class="big">51,3%</div><p>среди причин называют нехватку карьерного роста. Тот же опрос</p></div>
+    <p style="grid-column:1/-1; align-self:end; padding-bottom:28px"><b>Наш пользователь:</b> студент из другого города, который учится в Семее и решает, остаться ли после учёбы.</p>
+  </div>
+  <p class="src">Акимат области Абай, gov.kz: прибыло 15 891, выбыло 19 795. Опрос JUZ40, 13 246 школьников, Digital Business, 22.10.2026: это национальные цифры, на всех школьников вывод переносить нельзя.</p>
+  <span class="n">2</span>
+</section>
+
+<section>
+  <h1>Гипотеза «студенты хотят уехать» не подтвердилась</h1>
+  <div class="body cols" style="grid-template-columns:1fr 1.25fr">
+    <div>
+      <div class="big home">1 из 5</div><p>студентов твёрдо уезжает. Остальные могут остаться</p>
+      <div class="big" style="margin-top:40px">2 из 4</div><p>смогли назвать три карьерных пути в Семее с зарплатой по каждому</p>
+    </div>
+    <ul>
+      <li><q>в IT тут быстро упираешься в потолок</q><br>студент IT, 3 курс</li>
+      <li><q>скорее всего останусь, если я найду хорошую работу</q><br>студент-медик, 2 курс</li>
+      <li><b>Вторая сторона:</b> представитель акимата, преподаватель вуза из другой области и преподаватель IT из Семея, который делает сайты</li>
+      <li><b>Вывод:</b> решение держится на догадках. Не хватает цифр и разговора с тем, кто здесь работает</li>
+    </ul>
+  </div>
+  <p class="src">Интервью 12–13.12.2026. Студентов нашли через знакомых, выборка не случайная. Журнал: docs/interviews.md</p>
+  <span class="n">3</span>
+</section>
+
+<section>
+  <h1>Причина, проверка цифрами, разговор с человеком</h1>
+  <div class="body shots">
+    <div><img src="q1.png" alt=""><p><b>Студент выбирает причину уехать,</b> сферу и жильё</p></div>
+    <div><img src="check.png" alt=""><p><b>Тексер сравнивает</b> Семей и Астану и говорит, верна ли причина</p></div>
+    <div><img src="mentor.png" alt=""><p><b>Запись на групповой разговор.</b> Наставники пока тестовые</p></div>
+  </div>
+  <span class="n">4</span>
+</section>
+
+<section>
+  <h1>Тексер не уговаривает: иногда выгоднее Астана</h1>
+  <div class="body">
+    <table class="num">
+      <tr><th>Остаётся в месяц после аренды, если снимать одному</th><th class="home">Семей</th><th class="city">Астана</th></tr>
+      <tr><td>Программист</td><td>60 000 ₸</td><td><b class="city">408 000 ₸</b></td></tr>
+      <tr><td>Механик</td><td>164 000 ₸</td><td><b class="city">258 000 ₸</b></td></tr>
+      <tr><td>Электрик</td><td><b class="home">150 000 ₸</b></td><td>70 000 ₸</td></tr>
+      <tr><td>Фармацевт</td><td><b class="home">117 000 ₸</b></td><td>70 000 ₸</td></tr>
+      <tr><td>Учитель</td><td><b class="home">20 000 ₸</b></td><td>не хватает 12 000 ₸</td></tr>
+    </table>
+    <p style="margin-top:22px">Если снимать вдвоём, разница меняется, поэтому жильё спрашиваем отдельно.</p>
+  </div>
+  <p class="src">Медиана зарплат в открытых вакансиях poiskraboty.kz и Kaspi Работа, 13.12.2026. По Семею вакансий мало (у программиста три с зарплатой), вывод приблизительный. Аренда однокомнатной: Krisha.kz, сводка Finratings, 25.11.2026. Еда, проезд и налоги не учтены.</p>
+  <span class="n">5</span>
+</section>
+
+<section>
+  <h1>Почти всё считает телефон студента</h1>
+  <div class="body cols" style="grid-template-columns:1fr 1fr; gap:56px">
+    <ul>
+      <li><b>Расчёт в браузере.</b> Причина, сфера и жильё никуда не отправляются</li>
+      <li><b>Две функции на Vercel.</b> Запись и жалоба уходят координатору в Telegram</li>
+      <li><b>Без базы данных.</b> Хранить нечего</li>
+      <li><b>ИИ внутри нет.</b> Расчёт одинаков каждый раз, его можно проверить вручную</li>
+    </ul>
+    <ul>
+      <li><b>18,3 КБ</b> весит сайт в сжатом виде: открывается на недорогом телефоне</li>
+      <li><b>54 теста</b> проверяют расчёт, подбор, запись и сбои</li>
+      <li><b>Не спрашиваем</b> имя, телефон, вуз и геолокацию. Нет полей для свободного текста</li>
+      <li><b>Защита подростков:</b> только групповые встречи, проверка наставника, кнопка жалобы</li>
+    </ul>
+  </div>
+  <span class="n">6</span>
+</section>
+
+<section>
+  <h1>Другие отвечают «кем стать», мы «где жить»</h1>
+  <div class="body">
+    <table>
+      <tr><th style="width:27%">Сервис</th><th>Что делает</th><th>Чего не хватает нашему студенту</th></tr>
+      <tr><td>«Мансап компасы», Минтруда РК</td><td>Тест и 730 профессий с уровнем зарплат</td><td>Профессию он уже выбрал</td></tr>
+      <tr><td>poiskraboty.kz, Kaspi Работа</td><td>Вакансии и зарплаты по городам</td><td>Не считают остаток после аренды</td></tr>
+      <tr><td>Numbeo</td><td>Стоимость жизни в городах мира</td><td>По Семею за год одна запись</td></tr>
+      <tr><td>KMF MentorPro.Finance, 2022</td><td>Наставники для студентов из регионов</td><td>Только финансы, не о выборе города</td></tr>
+      <tr><td><b class="home">Тексер</b></td><td><b>Проверяет причину уехать цифрами</b></td><td><b>А чего цифры не покажут, расскажет человек из Семея</b></td></tr>
+    </table>
+  </div>
+  <p class="src">Проверили 13.12.2026. Готового сервиса в Казахстане для приезжего студента, который решает, остаться ли, не нашли. Ссылки в README.</p>
+  <span class="n">7</span>
+</section>
+
+<section>
+  <h1>Метрика: кто назовёт три пути и зарплаты</h1>
+  <div class="body cols" style="grid-template-columns:repeat(3,1fr)">
+    <div><div class="big">2 из 4</div><p>до продукта</p></div>
+    <div><div class="big"><span class="todo">N из M</span></div><p>после прохождения, с закрытым сайтом. <span class="todo">ЗАПОЛНИТЬ</span></p></div>
+    <div><div class="big home">80%</div><p>цель</p></div>
+    <ul style="grid-column:1/-1">
+      <li><b>Тесты со студентами:</b> <span class="todo">ЗАПОЛНИТЬ: сколько человек, успех и время по трём задачам, SUS</span></li>
+      <li><b>Что мешало и что исправили:</b> <span class="todo">ЗАПОЛНИТЬ: три проблемы</span></li>
+    </ul>
+  </div>
+  <span class="n">8</span>
+</section>
+
+<section>
+  <h1>Внедрение: акимат области Абай, 94 ₸ на студента</h1>
+  <div class="body cols" style="grid-template-columns:1fr 1.15fr; gap:56px">
+    <ul>
+      <li><b>Контакт есть.</b> Представитель акимата считает сайт полезным приезжим студентам и просит больше данных о зарплатах</li>
+      <li><b>Следующий шаг:</b> официальное письмо, после него ссылку могут передать молодёжи. Договорённости о пилоте пока нет</li>
+      <li><b>Цена:</b> хостинг около 9 400 ₸ в месяц на 100 студентов. Первый месяц платит команда, дальше предлагаем управлению</li>
+    </ul>
+    <table style="align-self:start">
+      <tr><th style="width:100px">Дни</th><th>План пилота</th></tr>
+      <tr><td style="white-space:nowrap">1–7</td><td>Письмо, три проверенных наставника</td></tr>
+      <tr><td style="white-space:nowrap">8–14</td><td>Ссылка студентам, замер у 30 человек</td></tr>
+      <tr><td style="white-space:nowrap">15–28</td><td>Четыре групповых разговора, новые зарплаты каждую неделю</td></tr>
+      <tr><td style="white-space:nowrap">29–30</td><td>Повторный замер и отчёт. Цель 80%</td></tr>
+    </table>
+  </div>
+  <p class="src">Стадия: прототип. Vercel Pro $20 в месяц по курсу 470 ₸. Время наставников и координатора не включено.</p>
+  <span class="n">9</span>
+</section>
+
+<section>
+  <h1>Ограничения и команда</h1>
+  <div class="body cols" style="grid-template-columns:1fr 1fr; gap:56px">
+    <div>
+      <p style="margin-bottom:18px"><b>Что пока не готово</b></p>
+      <ul>
+        <li>Наставники и время встреч тестовые</li>
+        <li>По ряду профессий в Семее всего несколько вакансий</li>
+        <li>Сравниваем только с Астаной и только четыре сферы</li>
+        <li>Пять интервью, трое студентов из IT</li>
+      </ul>
+    </div>
+    <div>
+      <p style="margin-bottom:18px"><b>Команда L0pht</b></p>
+      <p><span class="todo">ЗАПОЛНИТЬ: кто что сделал</span></p>
+      <p style="margin-top:36px"><b>Использование ИИ:</b> Claude Code помогал с кодом, тестами, текстами и поиском источников. Интервью и тесты проводит команда.</p>
+      <p style="margin-top:36px"><b>Сайт:</b> tekser-five.vercel.app<br><b>Код:</b> github.com/zhomarterkhainar-svg/tekser</p>
+    </div>
+  </div>
+  <span class="n">10</span>
+</section>
+
+</body>
+</html>
