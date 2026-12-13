@@ -31,12 +31,12 @@
         "vacancies": 4
       },
       "city": {
-        "salary": 738000,
+        "salary": 638000,
         "vacancies": 21
       },
       "source": {
         "isTest": false,
-        "label": "poiskraboty.kz",
+        "label": "poiskraboty.kz, Kaspi Работа",
         "date": "2026-12-13",
         "url": "https://poiskraboty.kz/zarplaty"
       }
@@ -50,12 +50,12 @@
         "vacancies": 2
       },
       "city": {
-        "salary": 376000,
+        "salary": 365000,
         "vacancies": 14
       },
       "source": {
         "isTest": false,
-        "label": "poiskraboty.kz",
+        "label": "poiskraboty.kz, Kaspi Работа",
         "date": "2026-12-13",
         "url": "https://poiskraboty.kz/zarplaty"
       }
@@ -65,16 +65,16 @@
       "titleKey": "path.designer",
       "field": "it",
       "home": {
-        "salary": null,
+        "salary": 290000,
         "vacancies": 2
       },
       "city": {
-        "salary": 400000,
+        "salary": 350000,
         "vacancies": 19
       },
       "source": {
         "isTest": false,
-        "label": "poiskraboty.kz",
+        "label": "poiskraboty.kz, Kaspi Работа",
         "date": "2026-12-13",
         "url": "https://poiskraboty.kz/zarplaty"
       }
@@ -88,12 +88,12 @@
         "vacancies": 4
       },
       "city": {
-        "salary": 325000,
+        "salary": 250000,
         "vacancies": 9
       },
       "source": {
         "isTest": false,
-        "label": "poiskraboty.kz",
+        "label": "poiskraboty.kz, Kaspi Работа",
         "date": "2026-12-13",
         "url": "https://poiskraboty.kz/zarplaty"
       }
@@ -103,16 +103,16 @@
       "titleKey": "path.doctor",
       "field": "health",
       "home": {
-        "salary": 270000,
+        "salary": 260000,
         "vacancies": 10
       },
       "city": {
-        "salary": 312000,
+        "salary": 325000,
         "vacancies": 57
       },
       "source": {
         "isTest": false,
-        "label": "poiskraboty.kz",
+        "label": "poiskraboty.kz, Kaspi Работа",
         "date": "2026-12-13",
         "url": "https://poiskraboty.kz/zarplaty"
       }
@@ -126,12 +126,12 @@
         "vacancies": 7
       },
       "city": {
-        "salary": 290000,
+        "salary": 300000,
         "vacancies": 11
       },
       "source": {
         "isTest": false,
-        "label": "poiskraboty.kz",
+        "label": "poiskraboty.kz, Kaspi Работа",
         "date": "2026-12-13",
         "url": "https://poiskraboty.kz/zarplaty"
       }
@@ -150,7 +150,7 @@
       },
       "source": {
         "isTest": false,
-        "label": "poiskraboty.kz",
+        "label": "poiskraboty.kz, Kaspi Работа",
         "date": "2026-12-13",
         "url": "https://poiskraboty.kz/zarplaty"
       }
@@ -160,16 +160,16 @@
       "titleKey": "path.kindergartenTeacher",
       "field": "education",
       "home": {
-        "salary": 200000,
+        "salary": 195000,
         "vacancies": 11
       },
       "city": {
-        "salary": 190000,
+        "salary": 243000,
         "vacancies": 47
       },
       "source": {
         "isTest": false,
-        "label": "poiskraboty.kz",
+        "label": "poiskraboty.kz, Kaspi Работа",
         "date": "2026-12-13",
         "url": "https://poiskraboty.kz/zarplaty"
       }
@@ -183,12 +183,12 @@
         "vacancies": 5
       },
       "city": {
-        "salary": 290000,
+        "salary": 250000,
         "vacancies": 12
       },
       "source": {
         "isTest": false,
-        "label": "poiskraboty.kz",
+        "label": "poiskraboty.kz, Kaspi Работа",
         "date": "2026-12-13",
         "url": "https://poiskraboty.kz/zarplaty"
       }
@@ -202,12 +202,12 @@
         "vacancies": 4
       },
       "city": {
-        "salary": 288000,
+        "salary": 300000,
         "vacancies": 22
       },
       "source": {
         "isTest": false,
-        "label": "poiskraboty.kz",
+        "label": "poiskraboty.kz, Kaspi Работа",
         "date": "2026-12-13",
         "url": "https://poiskraboty.kz/zarplaty"
       }
@@ -217,7 +217,7 @@
       "titleKey": "path.mechanic",
       "field": "engineering",
       "home": {
-        "salary": 328000,
+        "salary": 314000,
         "vacancies": 10
       },
       "city": {
@@ -226,7 +226,7 @@
       },
       "source": {
         "isTest": false,
-        "label": "poiskraboty.kz",
+        "label": "poiskraboty.kz, Kaspi Работа",
         "date": "2026-12-13",
         "url": "https://poiskraboty.kz/zarplaty"
       }
@@ -245,7 +245,7 @@
       },
       "source": {
         "isTest": false,
-        "label": "poiskraboty.kz",
+        "label": "poiskraboty.kz, Kaspi Работа",
         "date": "2026-12-13",
         "url": "https://poiskraboty.kz/zarplaty"
       }
