@@ -34,6 +34,4 @@ async function post(url: string, body: Booking | Report): Promise<Reply> {
 
 /** Запись вместе со ссылкой на встречу. */
 export const bookMeeting = (booking: Booking) => post('/api/booking', booking);
-/** То же без ссылки. Можно удалить, когда экраны перейдут на bookMeeting. */
-export const sendBooking = async (booking: Booking) => (await bookMeeting(booking)).result;
 export const sendReport = async (report: Report) => (await post('/api/report', report)).result;

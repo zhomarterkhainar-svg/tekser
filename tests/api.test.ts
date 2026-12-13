@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import booking, { bookingText } from '../api/booking';
 import report, { reportText } from '../api/report';
 import { dataset } from '../src/data';
-import { bookMeeting, buildBooking, questionKeys, sendBooking } from '../src/logic';
+import { bookMeeting, buildBooking, questionKeys } from '../src/logic';
 
 const now = new Date('2026-12-14T12:00:00+05:00');
 const slot = dataset.slots[0]!;
@@ -181,13 +181,13 @@ describe('ссылка на встречу', () => {
   });
 });
 
-describe('sendBooking в браузере', () => {
+describe('bookMeeting в браузере', () => {
   it.each([[200, 'sent'], [400, 'rejected'], [502, 'failed'], [404, 'failed']])('%i: %s', async (status, result) => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response('', { status })));
-    expect(await sendBooking(valid)).toBe(result);
+    expect((await bookMeeting(valid)).result).toBe(result);
   });
   it('нет сети: failed', async () => {
     vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new TypeError('offline')));
-    expect(await sendBooking(valid)).toBe('failed');
+    expect((await bookMeeting(valid)).result).toBe('failed');
   });
 });

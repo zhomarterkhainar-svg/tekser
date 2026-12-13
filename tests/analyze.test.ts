@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { checkReason, monthlyCosts, relativeGap } from '../src/logic/analyze';
+import { checkReason, monthlyRent, relativeGap } from '../src/logic/analyze';
 import { analyze } from '../src/logic';
 import { answers, data, path, side } from './fixture';
 
-describe('расходы', () => {
+describe('аренда', () => {
   it('вдвоём аренда делится пополам', () => {
-    expect(monthlyCosts(data.home.costs, 'rent')).toBe(100);
-    expect(monthlyCosts(data.home.costs, 'shared')).toBe(75);
+    expect(monthlyRent(data.home, 'rent')).toBe(100);
+    expect(monthlyRent(data.home, 'shared')).toBe(50);
   });
 });
 
@@ -19,19 +19,15 @@ describe('relativeGap', () => {
 });
 
 describe('checkReason', () => {
-  it('зарплата: сравнивает остаток после расходов, а не саму зарплату', () => {
+  it('зарплата: сравнивает остаток после аренды, а не саму зарплату', () => {
     // В Семее 200 - 100, в Астане 300 - 200: зарплаты разные, остаток одинаковый.
     expect(checkReason('salary', answers, data)).toMatchObject({ home: 100, city: 100, verdict: 'close' });
   });
 
   it('ответ о жилье меняет вывод', () => {
-    // Вдвоём: в Семее 200 - 75, в Астане 300 - 150.
+    // Вдвоём: в Семее 200 - 50, в Астане 300 - 100.
     const check = checkReason('salary', { ...answers, housing: 'shared' }, data);
-    expect(check).toMatchObject({ home: 125, city: 150, verdict: 'cityStronger' });
-  });
-
-  it('рост: берёт зарплату опытного специалиста', () => {
-    expect(checkReason('growth', answers, data)).toMatchObject({ home: 200, city: 500, verdict: 'cityStronger' });
+    expect(check).toMatchObject({ home: 150, city: 200, verdict: 'cityStronger' });
   });
 
   it('работа: считает вакансии на 10 000 жителей', () => {
@@ -39,26 +35,34 @@ describe('checkReason', () => {
   });
 
   it('честно отправляет к человеку, если цифрами не проверить', () => {
+    expect(checkReason('growth', answers, data).verdict).toBe('askPerson');
     expect(checkReason('bigCity', answers, data).verdict).toBe('askPerson');
     expect(checkReason('infrastructure', answers, data).verdict).toBe('askPerson');
   });
 
   it('не делает вывод по односторонним данным', () => {
-    const oneSided = { ...data, paths: [path('a', null, side(300, 700, 10))] };
+    const oneSided = { ...data, paths: [path('a', null, side(300, 10))] };
     expect(checkReason('salary', answers, oneSided)).toMatchObject({ verdict: 'noData', gap: null });
+  });
+
+  it('без зарплаты сравнивает вакансии, но не деньги', () => {
+    const noSalary = { ...data, paths: [path('a', side(null, 2), side(300, 10))] };
+    expect(checkReason('salary', answers, noSalary)).toMatchObject({ verdict: 'noData', home: null });
+    expect(checkReason('jobs', answers, noSalary)).toMatchObject({ home: 2, city: 1 });
+    expect(analyze(answers, noSalary).paths[0]).toMatchObject({ homeLeft: null, cityLeft: 100 });
   });
 });
 
 describe('analyze', () => {
   it('находит самый слабый довод за переезд', () => {
-    // jobs: -0,5; salary: 0; growth: +0,6.
-    const result = analyze({ ...answers, reason: 'growth' }, data);
-    expect(result.main.reason).toBe('growth');
+    // jobs: -0,5; salary: 0.
+    const result = analyze(answers, data);
+    expect(result.main.reason).toBe('salary');
     expect(result.weakest?.reason).toBe('jobs');
   });
 
   it('показывает путь с неполными данными без выдуманных чисел', () => {
-    const partial = { ...data, paths: [path('a', null, side(300, 700, 10))] };
+    const partial = { ...data, paths: [path('a', null, side(300, 10))] };
     const result = analyze(answers, partial);
     expect(result.paths[0]).toMatchObject({ homeLeft: null, cityLeft: 100 });
     expect(result.weakest).toBeNull();

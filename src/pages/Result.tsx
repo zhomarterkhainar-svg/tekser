@@ -10,13 +10,15 @@ const KINDS: ReportKind[] = ['unsafe', 'rude', 'noShow', 'other'];
 
 interface ResultProps {
   booking: Booking;
+  /** Ссылка на групповую встречу. null, если наставник тестовый. */
+  joinUrl: string | null;
   lang: Lang;
   t: T;
   onRestart: () => void;
 }
 
 /** Итог после ответа sent: код, время, вопрос и жалоба. */
-export function Result({ booking, lang, t, onRestart }: ResultProps) {
+export function Result({ booking, joinUrl, lang, t, onRestart }: ResultProps) {
   const slot = dataset.slots.find((s) => s.id === booking.slotId)!;
   const [open, setOpen] = useState(false);
   const [kind, setKind] = useState<ReportKind>();
@@ -47,6 +49,13 @@ export function Result({ booking, lang, t, onRestart }: ResultProps) {
           <p class="font-semibold">{meetingTime(slot.startsAt, lang)}</p>
           <p class="mt-4 text-[15px]">{t('result.question')}</p>
           <p class="font-semibold">{t(booking.questionKey)}</p>
+          {joinUrl && (
+            <p class="mt-4">
+              <a class="font-semibold underline underline-offset-4" href={joinUrl} target="_blank" rel="noopener noreferrer">
+                {t('result.join')}
+              </a>
+            </p>
+          )}
         </div>
       </section>
 

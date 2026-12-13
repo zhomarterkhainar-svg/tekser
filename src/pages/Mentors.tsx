@@ -3,7 +3,7 @@ import { MainButton, TextButton } from '../components/Buttons';
 import { Choices } from '../components/Choices';
 import { dataset } from '../data';
 import { meetingTime, type T } from '../locales';
-import { buildBooking, matchMentors, questionKeys, sendBooking } from '../logic';
+import { bookMeeting, buildBooking, matchMentors, questionKeys } from '../logic';
 import type { Answers, Booking, Lang } from '../types';
 
 interface MentorsProps {
@@ -12,7 +12,7 @@ interface MentorsProps {
   t: T;
   /** Неотправленная запись: повтор должен уйти с тем же кодом. */
   pending: { current: Booking | null };
-  onSent: (booking: Booking) => void;
+  onSent: (booking: Booking, joinUrl: string | null) => void;
   onBack: () => void;
   onOtherReason: () => void;
 }
@@ -39,11 +39,11 @@ export function Mentors({ answers, lang, t, pending, onSent, onBack, onOtherReas
     pending.current = booking;
 
     setStatus('sending');
-    const result = await sendBooking(booking);
+    const { result, joinUrl } = await bookMeeting(booking);
     if (result === 'failed') return setStatus('failed');
     pending.current = null;
     if (result === 'rejected') return setStatus('rejected');
-    onSent(booking);
+    onSent(booking, joinUrl);
   }
 
   const title = (

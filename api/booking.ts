@@ -1,4 +1,4 @@
-import data from '../src/data/test-data.json' with { type: 'json' };
+import data from '../src/data/dataset.json' with { type: 'json' };
 import ru from '../src/locales/ru.json' with { type: 'json' };
 import { MIN_NOTICE_MS } from '../src/logic/match.js';
 import { CODE_PATTERN, telegramHandler } from './_shared.js';

@@ -29,25 +29,18 @@ export interface Source {
   url?: string;
 }
 
-/** Тенге в месяц. */
-export interface LivingCosts {
-  rent: number;
-  food: number;
-  transport: number;
-  other: number;
-}
-
 export interface Place {
   nameKey: string;
   population: number;
-  costs: LivingCosts;
+  /** Аренда однокомнатной квартиры, тенге в месяц. */
+  rent: number;
   source: Source;
 }
 
 export interface PathSide {
-  salaryStart: number;
-  /** Зарплата примерно через 5 лет работы. */
-  salaryExperienced: number;
+  /** Медиана по открытым вакансиям, тенге в месяц. null: меньше трёх вакансий с зарплатой. */
+  salary: number | null;
+  /** Сколько вакансий открыто, вместе с теми, где зарплата не указана. */
   vacancies: number;
 }
 
@@ -109,7 +102,7 @@ export interface ReasonCheck {
 
 export interface PathResult {
   path: CareerPath;
-  /** Сколько остаётся в месяц после расходов в начале карьеры. */
+  /** Сколько остаётся в месяц после аренды. */
   homeLeft: number | null;
   cityLeft: number | null;
 }

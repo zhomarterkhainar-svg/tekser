@@ -14,6 +14,7 @@ export function App() {
   const [screen, setScreen] = useState<Screen>('reason');
   const [answers, setAnswers] = useState<Partial<Answers>>({});
   const [booking, setBooking] = useState<Booking | null>(null);
+  const [joinUrl, setJoinUrl] = useState<string | null>(null);
   const pending = useRef<Booking | null>(null);
   const shown = useRef<Screen>(screen);
   const t = translator(lang);
@@ -38,13 +39,14 @@ export function App() {
   function restart() {
     setAnswers({});
     setBooking(null);
+    setJoinUrl(null);
     pending.current = null;
     setScreen('reason');
   }
 
   function renderScreen() {
     if (screen === 'result' && booking) {
-      return <Result booking={booking} lang={lang} t={t} onRestart={restart} />;
+      return <Result booking={booking} joinUrl={joinUrl} lang={lang} t={t} onRestart={restart} />;
     }
     if (screen === 'check') {
       return (
@@ -63,8 +65,9 @@ export function App() {
           lang={lang}
           t={t}
           pending={pending}
-          onSent={(sent) => {
+          onSent={(sent, url) => {
             setBooking(sent);
+            setJoinUrl(url);
             setScreen('result');
           }}
           onBack={() => setScreen('check')}

@@ -6,17 +6,15 @@ export const path = (id: string, home: PathSide | null, city: PathSide | null): 
   id, titleKey: `path.${id}`, field: 'it', home, city, source,
 });
 
-export const side = (salaryStart: number, salaryExperienced: number, vacancies: number): PathSide => ({
-  salaryStart, salaryExperienced, vacancies,
-});
+export const side = (salary: number | null, vacancies: number): PathSide => ({ salary, vacancies });
 
 export const answers: Answers = { reason: 'salary', field: 'it', housing: 'rent' };
 
 /** Круглые числа, чтобы ожидания в тестах считались в уме. */
 export const data: Dataset = {
-  home: { nameKey: 'h', population: 10_000, costs: { rent: 50, food: 40, transport: 5, other: 5 }, source },
-  city: { nameKey: 'c', population: 100_000, costs: { rent: 100, food: 60, transport: 20, other: 20 }, source },
-  paths: [path('a', side(200, 300, 2), side(300, 700, 10))],
+  home: { nameKey: 'h', population: 10_000, rent: 100, source },
+  city: { nameKey: 'c', population: 100_000, rent: 200, source },
+  paths: [path('a', side(200, 2), side(300, 10))],
   mentors: [
     { id: 'both', titleKey: 'm', field: 'it', reasons: ['salary'], verified: true, isTest: true },
     { id: 'reason', titleKey: 'm', field: 'health', reasons: ['salary'], verified: true, isTest: true },

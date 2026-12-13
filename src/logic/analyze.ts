@@ -4,8 +4,8 @@ import type {
   CareerPath,
   Dataset,
   Housing,
-  LivingCosts,
   PathSide,
+  Place,
   ReasonCheck,
   ReasonId,
   Verdict,
@@ -14,12 +14,19 @@ import type {
 /** Разницу меньше 15% считаем несущественной: данные не настолько точные. */
 export const CLOSE_GAP = 0.15;
 
-/** Причины, которые можно проверить цифрами. Остальные проверяет разговор. */
-const MEASURABLE: ReasonId[] = ['growth', 'jobs', 'salary'];
+/**
+ * Причины, которые можно проверить цифрами. Остальные проверяет разговор.
+ * Роста здесь нет: открытых данных о зарплате через несколько лет в Семее мы не нашли.
+ */
+const MEASURABLE: ReasonId[] = ['jobs', 'salary'];
 
-export function monthlyCosts(costs: LivingCosts, housing: Housing): number {
-  const rent = housing === 'shared' ? costs.rent / 2 : costs.rent;
-  return rent + costs.food + costs.transport + costs.other;
+export function monthlyRent(place: Place, housing: Housing): number {
+  return housing === 'shared' ? place.rent / 2 : place.rent;
+}
+
+/** null, если зарплата неизвестна: придумывать остаток нельзя. */
+function leftAfterRent(side: PathSide | null, rent: number): number | null {
+  return side === null || side.salary === null ? null : side.salary - rent;
 }
 
 /** Разница относительно большего из значений. Работает и для отрицательных остатков. */
@@ -37,6 +44,7 @@ function verdictFor(gap: number): Verdict {
 const average = (values: number[]) => values.reduce((sum, v) => sum + v, 0) / values.length;
 
 type FullPath = CareerPath & { home: PathSide; city: PathSide };
+type PaidPath = FullPath & { home: { salary: number }; city: { salary: number } };
 
 export function checkReason(reason: ReasonId, answers: Answers, data: Dataset): ReasonCheck {
   if (!MEASURABLE.includes(reason)) {
@@ -47,7 +55,8 @@ export function checkReason(reason: ReasonId, answers: Answers, data: Dataset): 
   const paths = data.paths.filter(
     (p): p is FullPath => p.field === answers.field && p.home !== null && p.city !== null,
   );
-  if (paths.length === 0) {
+  const paid = paths.filter((p): p is PaidPath => p.home.salary !== null && p.city.salary !== null);
+  if ((reason === 'jobs' ? paths : paid).length === 0) {
     return { reason, verdict: 'noData', home: null, city: null, gap: null };
   }
 
@@ -59,10 +68,8 @@ export function checkReason(reason: ReasonId, answers: Answers, data: Dataset): 
     home = per10k(paths.reduce((s, p) => s + p.home.vacancies, 0), data.home.population);
     city = per10k(paths.reduce((s, p) => s + p.city.vacancies, 0), data.city.population);
   } else {
-    // salary: что остаётся в начале карьеры, growth: что остаётся через 5 лет.
-    const key = reason === 'salary' ? 'salaryStart' : 'salaryExperienced';
-    home = average(paths.map((p) => p.home[key])) - monthlyCosts(data.home.costs, answers.housing);
-    city = average(paths.map((p) => p.city[key])) - monthlyCosts(data.city.costs, answers.housing);
+    home = average(paid.map((p) => p.home.salary)) - monthlyRent(data.home, answers.housing);
+    city = average(paid.map((p) => p.city.salary)) - monthlyRent(data.city, answers.housing);
   }
 
   const gap = relativeGap(home, city);
@@ -70,8 +77,8 @@ export function checkReason(reason: ReasonId, answers: Answers, data: Dataset): 
 }
 
 export function analyze(answers: Answers, data: Dataset): Analysis {
-  const homeCosts = monthlyCosts(data.home.costs, answers.housing);
-  const cityCosts = monthlyCosts(data.city.costs, answers.housing);
+  const homeRent = monthlyRent(data.home, answers.housing);
+  const cityRent = monthlyRent(data.city, answers.housing);
 
   const measured = MEASURABLE.map((reason) => checkReason(reason, answers, data))
     .filter((check) => check.gap !== null)
@@ -82,8 +89,8 @@ export function analyze(answers: Answers, data: Dataset): Analysis {
       .filter((path) => path.field === answers.field)
       .map((path) => ({
         path,
-        homeLeft: path.home && path.home.salaryStart - homeCosts,
-        cityLeft: path.city && path.city.salaryStart - cityCosts,
+        homeLeft: leftAfterRent(path.home, homeRent),
+        cityLeft: leftAfterRent(path.city, cityRent),
       })),
     main: checkReason(answers.reason, answers, data),
     weakest: measured[0] ?? null,

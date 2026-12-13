@@ -146,10 +146,10 @@ function Side({ name, tone, side, left, t }: SideProps) {
   return (
     <div>
       <CityName name={name} tone={tone} />
-      {side && left !== null ? (
+      {side && side.salary !== null && left !== null ? (
         <>
           <p class="text-[22px] font-bold leading-tight tabular-nums">
-            {about(side.salaryStart)}
+            {about(side.salary)}
           </p>
           <p class="text-[15px] tabular-nums">
             {left < 0
@@ -160,6 +160,7 @@ function Side({ name, tone, side, left, t }: SideProps) {
       ) : (
         <p class="text-[15px]">{t('check.noPath')}</p>
       )}
+      {side && <p class="text-[15px] tabular-nums">{t('check.vacancies', { n: side.vacancies })}</p>}
     </div>
   );
 }

@@ -1,0 +1,350 @@
+{
+  "home": {
+    "nameKey": "place.home",
+    "population": 315314,
+    "rent": 150000,
+    "source": {
+      "isTest": false,
+      "label": "Krisha.kz, Finratings",
+      "date": "2026-11-25",
+      "url": "https://finratings.kz/news/17804-arenda-kvartir-v-kazakhstane-podeshevela-gde-silnee-vsego-upali-tseny-v-noiabre/"
+    }
+  },
+  "city": {
+    "nameKey": "place.city",
+    "population": 1707150,
+    "rent": 230000,
+    "source": {
+      "isTest": false,
+      "label": "Krisha.kz, Finratings",
+      "date": "2026-11-25",
+      "url": "https://finratings.kz/news/17804-arenda-kvartir-v-kazakhstane-podeshevela-gde-silnee-vsego-upali-tseny-v-noiabre/"
+    }
+  },
+  "paths": [
+    {
+      "id": "developer",
+      "titleKey": "path.developer",
+      "field": "it",
+      "home": {
+        "salary": 210000,
+        "vacancies": 4
+      },
+      "city": {
+        "salary": 738000,
+        "vacancies": 21
+      },
+      "source": {
+        "isTest": false,
+        "label": "poiskraboty.kz",
+        "date": "2026-12-13",
+        "url": "https://poiskraboty.kz/zarplaty"
+      }
+    },
+    {
+      "id": "sysadmin",
+      "titleKey": "path.sysadmin",
+      "field": "it",
+      "home": {
+        "salary": null,
+        "vacancies": 2
+      },
+      "city": {
+        "salary": 376000,
+        "vacancies": 14
+      },
+      "source": {
+        "isTest": false,
+        "label": "poiskraboty.kz",
+        "date": "2026-12-13",
+        "url": "https://poiskraboty.kz/zarplaty"
+      }
+    },
+    {
+      "id": "designer",
+      "titleKey": "path.designer",
+      "field": "it",
+      "home": {
+        "salary": null,
+        "vacancies": 2
+      },
+      "city": {
+        "salary": 400000,
+        "vacancies": 19
+      },
+      "source": {
+        "isTest": false,
+        "label": "poiskraboty.kz",
+        "date": "2026-12-13",
+        "url": "https://poiskraboty.kz/zarplaty"
+      }
+    },
+    {
+      "id": "nurse",
+      "titleKey": "path.nurse",
+      "field": "health",
+      "home": {
+        "salary": 135000,
+        "vacancies": 4
+      },
+      "city": {
+        "salary": 325000,
+        "vacancies": 9
+      },
+      "source": {
+        "isTest": false,
+        "label": "poiskraboty.kz",
+        "date": "2026-12-13",
+        "url": "https://poiskraboty.kz/zarplaty"
+      }
+    },
+    {
+      "id": "doctor",
+      "titleKey": "path.doctor",
+      "field": "health",
+      "home": {
+        "salary": 270000,
+        "vacancies": 10
+      },
+      "city": {
+        "salary": 312000,
+        "vacancies": 57
+      },
+      "source": {
+        "isTest": false,
+        "label": "poiskraboty.kz",
+        "date": "2026-12-13",
+        "url": "https://poiskraboty.kz/zarplaty"
+      }
+    },
+    {
+      "id": "pharmacist",
+      "titleKey": "path.pharmacist",
+      "field": "health",
+      "home": {
+        "salary": 267000,
+        "vacancies": 7
+      },
+      "city": {
+        "salary": 290000,
+        "vacancies": 11
+      },
+      "source": {
+        "isTest": false,
+        "label": "poiskraboty.kz",
+        "date": "2026-12-13",
+        "url": "https://poiskraboty.kz/zarplaty"
+      }
+    },
+    {
+      "id": "teacher",
+      "titleKey": "path.teacher",
+      "field": "education",
+      "home": {
+        "salary": 170000,
+        "vacancies": 24
+      },
+      "city": {
+        "salary": 218000,
+        "vacancies": 75
+      },
+      "source": {
+        "isTest": false,
+        "label": "poiskraboty.kz",
+        "date": "2026-12-13",
+        "url": "https://poiskraboty.kz/zarplaty"
+      }
+    },
+    {
+      "id": "kindergartenTeacher",
+      "titleKey": "path.kindergartenTeacher",
+      "field": "education",
+      "home": {
+        "salary": 200000,
+        "vacancies": 11
+      },
+      "city": {
+        "salary": 190000,
+        "vacancies": 47
+      },
+      "source": {
+        "isTest": false,
+        "label": "poiskraboty.kz",
+        "date": "2026-12-13",
+        "url": "https://poiskraboty.kz/zarplaty"
+      }
+    },
+    {
+      "id": "psychologist",
+      "titleKey": "path.psychologist",
+      "field": "education",
+      "home": {
+        "salary": 145000,
+        "vacancies": 5
+      },
+      "city": {
+        "salary": 290000,
+        "vacancies": 12
+      },
+      "source": {
+        "isTest": false,
+        "label": "poiskraboty.kz",
+        "date": "2026-12-13",
+        "url": "https://poiskraboty.kz/zarplaty"
+      }
+    },
+    {
+      "id": "electrician",
+      "titleKey": "path.electrician",
+      "field": "engineering",
+      "home": {
+        "salary": 300000,
+        "vacancies": 4
+      },
+      "city": {
+        "salary": 288000,
+        "vacancies": 22
+      },
+      "source": {
+        "isTest": false,
+        "label": "poiskraboty.kz",
+        "date": "2026-12-13",
+        "url": "https://poiskraboty.kz/zarplaty"
+      }
+    },
+    {
+      "id": "mechanic",
+      "titleKey": "path.mechanic",
+      "field": "engineering",
+      "home": {
+        "salary": 328000,
+        "vacancies": 10
+      },
+      "city": {
+        "salary": 488000,
+        "vacancies": 25
+      },
+      "source": {
+        "isTest": false,
+        "label": "poiskraboty.kz",
+        "date": "2026-12-13",
+        "url": "https://poiskraboty.kz/zarplaty"
+      }
+    },
+    {
+      "id": "engineer",
+      "titleKey": "path.engineer",
+      "field": "engineering",
+      "home": {
+        "salary": 400000,
+        "vacancies": 29
+      },
+      "city": {
+        "salary": 500000,
+        "vacancies": 138
+      },
+      "source": {
+        "isTest": false,
+        "label": "poiskraboty.kz",
+        "date": "2026-12-13",
+        "url": "https://poiskraboty.kz/zarplaty"
+      }
+    }
+  ],
+  "mentors": [
+    {
+      "id": "m1",
+      "titleKey": "mentor.engineer",
+      "field": "engineering",
+      "reasons": [
+        "growth",
+        "salary"
+      ],
+      "verified": true,
+      "isTest": true
+    },
+    {
+      "id": "m2",
+      "titleKey": "mentor.doctor",
+      "field": "health",
+      "reasons": [
+        "jobs",
+        "infrastructure"
+      ],
+      "verified": true,
+      "isTest": true
+    },
+    {
+      "id": "m3",
+      "titleKey": "mentor.teacher",
+      "field": "education",
+      "reasons": [
+        "growth",
+        "bigCity"
+      ],
+      "verified": true,
+      "isTest": true
+    },
+    {
+      "id": "m4",
+      "titleKey": "mentor.developer",
+      "field": "it",
+      "reasons": [
+        "jobs",
+        "bigCity"
+      ],
+      "verified": true,
+      "isTest": true
+    },
+    {
+      "id": "m5",
+      "titleKey": "mentor.entrepreneur",
+      "field": "it",
+      "reasons": [
+        "salary",
+        "infrastructure",
+        "growth"
+      ],
+      "verified": true,
+      "isTest": true
+    }
+  ],
+  "slots": [
+    {
+      "id": "s1",
+      "mentorId": "m1",
+      "startsAt": "2026-12-20T11:00:00+05:00",
+      "minutes": 20
+    },
+    {
+      "id": "s2",
+      "mentorId": "m1",
+      "startsAt": "2026-12-21T18:00:00+05:00",
+      "minutes": 20
+    },
+    {
+      "id": "s3",
+      "mentorId": "m2",
+      "startsAt": "2026-12-20T13:00:00+05:00",
+      "minutes": 20
+    },
+    {
+      "id": "s4",
+      "mentorId": "m3",
+      "startsAt": "2026-12-20T15:00:00+05:00",
+      "minutes": 20
+    },
+    {
+      "id": "s5",
+      "mentorId": "m4",
+      "startsAt": "2026-12-20T17:00:00+05:00",
+      "minutes": 20
+    },
+    {
+      "id": "s6",
+      "mentorId": "m5",
+      "startsAt": "2026-12-21T19:00:00+05:00",
+      "minutes": 20
+    }
+  ]
+}
