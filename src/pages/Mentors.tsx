@@ -47,7 +47,7 @@ export function Mentors({ answers, lang, t, pending, onSent, onBack, onOtherReas
   }
 
   const title = (
-    <h1 tabIndex={-1} class="text-[30px] font-bold leading-tight">
+    <h1 tabIndex={-1} class="text-[28px] font-bold leading-tight">
       {t('mentor.title')}
     </h1>
   );
@@ -57,7 +57,7 @@ export function Mentors({ answers, lang, t, pending, onSent, onBack, onOtherReas
       <>
         {title}
         <p class="mt-2">{t('mentor.none')}</p>
-        <div class="mt-10">
+        <div class="mt-6">
           <TextButton onClick={onOtherReason}>{t('mentor.otherReason')}</TextButton>
         </div>
       </>
@@ -66,7 +66,8 @@ export function Mentors({ answers, lang, t, pending, onSent, onBack, onOtherReas
 
   const slots = options.map(({ match, slot }) => ({
     value: slot.id,
-    label: `${t(match.mentor.titleKey)}, ${meetingTime(slot.startsAt, lang)}`,
+    label: t(match.mentor.titleKey),
+    detail: meetingTime(slot.startsAt, lang),
     note: [...match.why.map((why) => t(`match.${why}`)), t('mentor.minutes', { n: slot.minutes })].join('. '),
   }));
 
@@ -78,12 +79,12 @@ export function Mentors({ answers, lang, t, pending, onSent, onBack, onOtherReas
         <p class="mt-2 text-[15px] font-semibold">{t('mentor.test')}</p>
       )}
 
-      <div class="mt-4">
+      <div class="mt-6">
         <Choices items={slots} selected={chosen.slot.id} onPick={(id) => !sending && setSlotId(id)} />
       </div>
 
-      <h2 class="mt-10 text-[20px] font-bold">{t('mentor.question')}</h2>
-      <div class="mt-2">
+      <h2 class="mt-8 text-[20px] font-bold">{t('mentor.question')}</h2>
+      <div class="mt-4">
         <Choices
           items={questions.map((key) => ({ value: key, label: t(key) }))}
           selected={questionKey}
@@ -91,7 +92,7 @@ export function Mentors({ answers, lang, t, pending, onSent, onBack, onOtherReas
         />
       </div>
 
-      <div class="mt-10">
+      <div class="mt-8">
         {(status === 'rejected' || status === 'failed') && (
           <p role="alert" class="mb-2 font-semibold text-error">
             {t(`mentor.${status}`)}

@@ -89,7 +89,7 @@ interface BarsProps {
   t: T;
 }
 
-/** Две полосы в одном масштабе: самая длинная во всю ширину. Минус полосы не получает. */
+/** Две полосы в одном масштабе: самая длинная во всю ширину. Минус полосы не получает, а если сравнивать нечего, полос нет совсем. */
 function Bars({ rows, isMoney, t }: BarsProps) {
   const max = Math.max(0, ...rows.map((row) => row.value));
 
@@ -107,11 +107,13 @@ function Bars({ rows, isMoney, t }: BarsProps) {
               about(value)
             )}
           </p>
-          <div class="mt-2 h-3 rounded-full bg-track" aria-hidden="true">
-            {max > 0 && value > 0 && (
-              <div class={`bar h-3 rounded-full ${TONE[tone].bg}`} style={{ width: `${(value / max) * 100}%` }} />
-            )}
-          </div>
+          {max > 0 && (
+            <div class="mt-2 h-3 rounded-full bg-track" aria-hidden="true">
+              {value > 0 && (
+                <div class={`bar h-3 rounded-full ${TONE[tone].bg}`} style={{ width: `${(value / max) * 100}%` }} />
+              )}
+            </div>
+          )}
         </li>
       ))}
     </ul>

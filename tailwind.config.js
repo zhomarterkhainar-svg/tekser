@@ -12,10 +12,6 @@ export default {
         line: '#D3DDDF',
         track: '#E3EAEB',
         error: '#B3402A',
-        // Старые цвета: уйдут вместе с прежними экранами.
-        river: '#1B6B7F',
-        ice: '#DCE9EC',
-        sun: '#F2B61D',
       },
     },
   },

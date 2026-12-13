@@ -32,24 +32,29 @@ export function Result({ booking, lang, t, onRestart }: ResultProps) {
 
   return (
     <>
-      <h1 tabIndex={-1} class="text-[30px] font-bold leading-tight">
+      <h1 tabIndex={-1} class="text-[28px] font-bold leading-tight">
         {t('result.title')}
       </h1>
 
-      <p class="mt-10 text-[15px]">{t('result.code')}</p>
-      <p class="mt-2 text-[44px] font-bold leading-none tabular-nums">{booking.code}</p>
-      <p class="mt-2 text-[15px]">{t('result.keep')}</p>
+      <section class="card mt-6">
+        <div class="p-4">
+          <p class="text-[15px]">{t('result.code')}</p>
+          <p class="mt-2 text-[44px] font-bold leading-none tabular-nums">{booking.code}</p>
+          <p class="mt-2 text-[15px]">{t('result.keep')}</p>
+        </div>
+        <div class="border-t-2 border-dashed border-line p-4">
+          <p class="text-[15px]">{t('result.when')}</p>
+          <p class="font-semibold">{meetingTime(slot.startsAt, lang)}</p>
+          <p class="mt-4 text-[15px]">{t('result.question')}</p>
+          <p class="font-semibold">{t(booking.questionKey)}</p>
+        </div>
+      </section>
 
-      <p class="mt-10 text-[15px]">{t('result.when')}</p>
-      <p class="mt-2 font-semibold">{meetingTime(slot.startsAt, lang)}</p>
-      <p class="mt-4 text-[15px]">{t('result.question')}</p>
-      <p class="mt-2 font-semibold">{t(booking.questionKey)}</p>
-
-      <div class="mt-10">
+      <div class="mt-8">
         <MainButton onClick={onRestart}>{t('result.restart')}</MainButton>
       </div>
 
-      <div class="mt-10">
+      <div class="mt-6">
         <TextButton onClick={() => setOpen(!open)}>{t('report.open')}</TextButton>
         {open && (
           <div class="mt-2">

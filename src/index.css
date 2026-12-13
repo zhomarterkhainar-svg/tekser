@@ -11,6 +11,12 @@ body {
   @apply rounded-xl border border-line bg-white;
 }
 
+/* Внутренняя линия вместо толстой рамки: карточка не меняет размер при выборе. */
+.card-selected {
+  @apply border-ink;
+  box-shadow: inset 0 0 0 1px #12323b;
+}
+
 button:focus-visible,
 a:focus-visible {
   outline: 3px solid #12323b;
