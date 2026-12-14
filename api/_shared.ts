@@ -26,6 +26,11 @@ function tooMany(request: Request): boolean {
   return count > LIMIT;
 }
 
+// Обычно Telegram отвечает быстрее секунды. Зависший запрос бросаем и пробуем заново:
+// вместе не дольше 9 секунд, браузер ждёт 20.
+const ATTEMPTS = 3;
+const ATTEMPT_MS = 3000;
+
 async function sendToTelegram(text: string): Promise<number> {
   const token = process.env.TELEGRAM_BOT_TOKEN;
   const chatId = process.env.TELEGRAM_CHAT_ID;
@@ -33,18 +38,21 @@ async function sendToTelegram(text: string): Promise<number> {
     console.error('Не заданы TELEGRAM_BOT_TOKEN и TELEGRAM_CHAT_ID');
     return 503;
   }
-  try {
-    const response = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ chat_id: chatId, text }),
-      signal: AbortSignal.timeout(8000),
-    });
-    if (response.ok) return 200;
-    // Адрес запроса не логируем: в нём токен.
-    console.error('Telegram ответил', response.status);
-  } catch {
-    console.error('Telegram недоступен');
+  for (let attempt = 1; attempt <= ATTEMPTS; attempt++) {
+    try {
+      const response = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ chat_id: chatId, text }),
+        signal: AbortSignal.timeout(ATTEMPT_MS),
+      });
+      if (response.ok) return 200;
+      // Telegram ответил отказом: повтор не поможет. Адрес запроса не логируем: в нём токен.
+      console.error('Telegram ответил', response.status);
+      return 502;
+    } catch {
+      console.error('Telegram недоступен, попытка', attempt);
+    }
   }
   return 502;
 }

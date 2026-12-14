@@ -114,6 +114,28 @@ describe('обработчик', () => {
     expect(JSON.stringify(vi.mocked(console.error).mock.calls)).not.toContain('secret-token');
   });
 
+  it('если Telegram завис, пробует ещё раз тем же сообщением', async () => {
+    const telegram = vi.fn()
+      .mockRejectedValueOnce(new DOMException('timeout', 'TimeoutError'))
+      .mockResolvedValueOnce(new Response('{}'));
+    vi.stubGlobal('fetch', telegram);
+    expect((await booking.fetch(post(JSON.stringify(valid)))).status).toBe(200);
+    expect(telegram).toHaveBeenCalledTimes(2);
+    expect(telegram.mock.calls[1]![1].body).toBe(telegram.mock.calls[0]![1].body);
+  });
+
+  it('сдаётся после трёх зависаний, а отказ Telegram не повторяет', async () => {
+    const hung = vi.fn().mockRejectedValue(new DOMException('timeout', 'TimeoutError'));
+    vi.stubGlobal('fetch', hung);
+    expect((await report.fetch(post('{"kind":"other"}'))).status).toBe(502);
+    expect(hung).toHaveBeenCalledTimes(3);
+
+    const refused = vi.fn().mockResolvedValue(new Response('', { status: 403 }));
+    vi.stubGlobal('fetch', refused);
+    expect((await report.fetch(post('{"kind":"other"}'))).status).toBe(502);
+    expect(refused).toHaveBeenCalledTimes(1);
+  });
+
   it('без настроек отвечает 503, а не притворяется, что отправил', async () => {
     vi.stubEnv('TELEGRAM_BOT_TOKEN', '');
     expect((await booking.fetch(post(JSON.stringify(valid)))).status).toBe(503);
