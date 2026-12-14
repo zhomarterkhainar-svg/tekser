@@ -39,6 +39,20 @@ export function Check({ answers, t, onNext, onBack }: CheckProps) {
         </h1>
       </div>
 
+      {/* Рубрики: на первом тесте студенты не находили остаток после аренды. */}
+      <nav class="mt-4 grid grid-cols-2 gap-3">
+        <button
+          type="button"
+          class="card press min-h-[48px] px-3 py-2 font-semibold"
+          onClick={() => document.getElementById('paths')?.scrollIntoView()}
+        >
+          {t('check.navPaths')}
+        </button>
+        <button type="button" class="card press min-h-[48px] px-3 py-2 font-semibold" onClick={onNext}>
+          {t('check.navContact')}
+        </button>
+      </nav>
+
       {main.verdict === 'askPerson' && (
         <>
           <p class="mt-4">{t('check.askExplain')}</p>
@@ -63,7 +77,7 @@ export function Check({ answers, t, onNext, onBack }: CheckProps) {
         </section>
       )}
 
-      <section class="mt-8">
+      <section id="paths" class="mt-6 scroll-mt-2 pt-2">
         <h2 class="text-[20px] font-bold">{t('check.paths')}</h2>
         <p class="mt-2 text-[15px]">{t('check.costsNote')}</p>
         <ul class="mt-4 space-y-4">
@@ -157,23 +171,23 @@ interface SideProps {
   t: T;
 }
 
-/** Один город в карточке профессии: зарплата крупно, остаток ниже. */
+/** Один город в карточке профессии: зарплата и остаток после аренды, у каждой суммы своя подпись. */
 function Side({ name, tone, side, left, max, t }: SideProps) {
   return (
     <div>
       <CityName name={name} tone={tone} />
       {side && side.salary !== null && left !== null ? (
         <>
+          <p class="mt-1 text-[15px]">{t('check.salaryLabel')}</p>
           <p class="text-[22px] font-bold leading-tight tabular-nums">
             {about(side.salary)}
           </p>
           <div class="my-2 h-2 rounded-full bg-track" aria-hidden="true">
             <div class={`bar h-2 rounded-full ${TONE[tone].bg}`} style={{ width: `${(side.salary / max) * 100}%` }} />
           </div>
-          <p class="text-[15px] tabular-nums">
-            {left < 0
-              ? t('check.leftMinus', { sum: thousands(left) })
-              : t('check.leftPlus', { sum: about(left) })}
+          <p class="text-[15px]">{t('check.leftLabel')}</p>
+          <p class="mb-2 text-[20px] font-bold leading-tight tabular-nums">
+            {left < 0 ? <Shortage sum={thousands(left)} t={t} /> : about(left)}
           </p>
         </>
       ) : (
