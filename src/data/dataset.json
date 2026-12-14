@@ -251,100 +251,15 @@
       }
     }
   ],
-  "mentors": [
-    {
-      "id": "m1",
-      "titleKey": "mentor.engineer",
-      "field": "engineering",
-      "reasons": [
-        "growth",
-        "salary"
-      ],
-      "verified": true,
-      "isTest": true
-    },
-    {
-      "id": "m2",
-      "titleKey": "mentor.doctor",
-      "field": "health",
-      "reasons": [
-        "jobs",
-        "infrastructure"
-      ],
-      "verified": true,
-      "isTest": true
-    },
-    {
-      "id": "m3",
-      "titleKey": "mentor.teacher",
-      "field": "education",
-      "reasons": [
-        "growth",
-        "bigCity"
-      ],
-      "verified": true,
-      "isTest": true
-    },
-    {
-      "id": "m4",
-      "titleKey": "mentor.developer",
-      "field": "it",
-      "reasons": [
-        "jobs",
-        "bigCity"
-      ],
-      "verified": true,
-      "isTest": true
-    },
-    {
-      "id": "m5",
-      "titleKey": "mentor.entrepreneur",
-      "field": "it",
-      "reasons": [
-        "salary",
-        "infrastructure",
-        "growth"
-      ],
-      "verified": true,
-      "isTest": true
+  "contact": {
+    "nameKey": "contact.name",
+    "addressKey": "contact.address",
+    "phone": "+7 (722) 232 93 26",
+    "source": {
+      "isTest": false,
+      "label": "enbek.kz",
+      "date": "2026-12-14",
+      "url": "https://www.enbek.kz/ru/zaniatost/czn-contacts/05/05100/show"
     }
-  ],
-  "slots": [
-    {
-      "id": "s1",
-      "mentorId": "m1",
-      "startsAt": "2026-12-20T11:00:00+05:00",
-      "minutes": 20
-    },
-    {
-      "id": "s2",
-      "mentorId": "m1",
-      "startsAt": "2026-12-21T18:00:00+05:00",
-      "minutes": 20
-    },
-    {
-      "id": "s3",
-      "mentorId": "m2",
-      "startsAt": "2026-12-20T13:00:00+05:00",
-      "minutes": 20
-    },
-    {
-      "id": "s4",
-      "mentorId": "m3",
-      "startsAt": "2026-12-20T15:00:00+05:00",
-      "minutes": 20
-    },
-    {
-      "id": "s5",
-      "mentorId": "m4",
-      "startsAt": "2026-12-20T17:00:00+05:00",
-      "minutes": 20
-    },
-    {
-      "id": "s6",
-      "mentorId": "m5",
-      "startsAt": "2026-12-21T19:00:00+05:00",
-      "minutes": 20
-    }
-  ]
+  }
 }

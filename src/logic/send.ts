@@ -1,37 +1,23 @@
-import type { Booking, Report, SendResult } from '../types';
+import type { Report, SendResult } from '../types';
 
 // На медленном 3G ответ может идти долго, но ждать бесконечно нельзя.
 const TIMEOUT_MS = 20_000;
 
-interface Reply {
-  result: SendResult;
-  /** Ссылка на групповую встречу. null: наставник тестовый или запись не отправлена. */
-  joinUrl: string | null;
-}
-
-async function post(url: string, body: Booking | Report): Promise<Reply> {
+export async function sendReport(report: Report): Promise<SendResult> {
   // AbortSignal.timeout нет в старых Android, поэтому таймер свой.
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
   try {
-    const response = await fetch(url, {
+    const response = await fetch('/api/report', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body),
+      body: JSON.stringify(report),
       signal: controller.signal,
     });
-    if (response.ok) {
-      const reply = await response.json().catch(() => null);
-      return { result: 'sent', joinUrl: reply?.joinUrl ?? null };
-    }
-    return { result: response.status === 400 ? 'rejected' : 'failed', joinUrl: null };
+    return response.ok ? 'sent' : 'failed';
   } catch {
-    return { result: 'failed', joinUrl: null };
+    return 'failed';
   } finally {
     clearTimeout(timer);
   }
 }
-
-/** Запись вместе со ссылкой на встречу. */
-export const bookMeeting = (booking: Booking) => post('/api/booking', booking);
-export const sendReport = async (report: Report) => (await post('/api/report', report)).result;

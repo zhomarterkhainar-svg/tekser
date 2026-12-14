@@ -15,14 +15,5 @@ export const data: Dataset = {
   home: { nameKey: 'h', population: 10_000, rent: 100, source },
   city: { nameKey: 'c', population: 100_000, rent: 200, source },
   paths: [path('a', side(200, 2), side(300, 10))],
-  mentors: [
-    { id: 'both', titleKey: 'm', field: 'it', reasons: ['salary'], verified: true, isTest: true },
-    { id: 'reason', titleKey: 'm', field: 'health', reasons: ['salary'], verified: true, isTest: true },
-    { id: 'field', titleKey: 'm', field: 'it', reasons: ['jobs'], verified: true, isTest: true },
-    { id: 'none', titleKey: 'm', field: 'health', reasons: ['jobs'], verified: true, isTest: true },
-    { id: 'unverified', titleKey: 'm', field: 'it', reasons: ['salary'], verified: false, isTest: true },
-  ],
-  slots: ['both', 'reason', 'field', 'none', 'unverified'].map((mentorId) => ({
-    id: `slot-${mentorId}`, mentorId, startsAt: '2026-12-20T12:00:00+05:00', minutes: 20,
-  })),
+  contact: { nameKey: 'n', addressKey: 'a', phone: '1', source },
 };

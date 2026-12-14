@@ -11,7 +11,7 @@ export function MainButton({ children, onClick, disabled }: ButtonProps) {
   return (
     <button
       type="button"
-      class="press min-h-[52px] w-full rounded-xl bg-ink px-4 font-semibold text-white disabled:cursor-wait"
+      class="press min-h-[52px] w-full rounded-xl bg-ink px-4 font-semibold text-white"
       onClick={onClick}
       disabled={disabled}
     >

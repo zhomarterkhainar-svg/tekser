@@ -1,21 +1,18 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { TextButton } from './components/Buttons';
+import { CityPhoto, PhotoCredit } from './components/CityPhoto';
 import { translator } from './locales';
 import { Check } from './pages/Check';
-import { Mentors } from './pages/Mentors';
+import { Contact } from './pages/Contact';
 import { QUESTION_ORDER, Questions, type QuestionId } from './pages/Questions';
-import { Result } from './pages/Result';
-import type { Answers, Booking, Lang } from './types';
+import type { Answers, Lang } from './types';
 
-type Screen = QuestionId | 'check' | 'mentors' | 'result';
+type Screen = QuestionId | 'check' | 'contact';
 
 export function App() {
   const [lang, setLang] = useState<Lang>('ru');
   const [screen, setScreen] = useState<Screen>('reason');
   const [answers, setAnswers] = useState<Partial<Answers>>({});
-  const [booking, setBooking] = useState<Booking | null>(null);
-  const [joinUrl, setJoinUrl] = useState<string | null>(null);
-  const pending = useRef<Booking | null>(null);
   const shown = useRef<Screen>(screen);
   const t = translator(lang);
 
@@ -38,42 +35,22 @@ export function App() {
 
   function restart() {
     setAnswers({});
-    setBooking(null);
-    setJoinUrl(null);
-    pending.current = null;
     setScreen('reason');
   }
 
   function renderScreen() {
-    if (screen === 'result' && booking) {
-      return <Result booking={booking} joinUrl={joinUrl} lang={lang} t={t} onRestart={restart} />;
-    }
     if (screen === 'check') {
       return (
         <Check
           answers={answers as Answers}
           t={t}
-          onNext={() => setScreen('mentors')}
+          onNext={() => setScreen('contact')}
           onBack={() => setScreen('housing')}
         />
       );
     }
-    if (screen === 'mentors') {
-      return (
-        <Mentors
-          answers={answers as Answers}
-          lang={lang}
-          t={t}
-          pending={pending}
-          onSent={(sent, url) => {
-            setBooking(sent);
-            setJoinUrl(url);
-            setScreen('result');
-          }}
-          onBack={() => setScreen('check')}
-          onOtherReason={() => setScreen('reason')}
-        />
-      );
+    if (screen === 'contact') {
+      return <Contact answers={answers as Answers} t={t} onBack={() => setScreen('check')} onRestart={restart} />;
     }
     const id = screen as QuestionId;
     return (
@@ -87,13 +64,22 @@ export function App() {
     );
   }
 
+  // Вопросы целиком на цвете Семея, экраны с цифрами и записью на светлом фоне.
+  const isQuestion = QUESTION_ORDER.includes(screen as QuestionId);
+
   return (
-    <div class="mx-auto max-w-[480px] px-4 pb-10">
-      <header class="flex items-center justify-between py-2">
-        <span class="font-bold">{t('app.title')}</span>
-        <TextButton onClick={() => setLang(lang === 'ru' ? 'kk' : 'ru')}>{t('app.switchLang')}</TextButton>
+    <div class={isQuestion ? 'on-home min-h-screen bg-home text-white' : ''}>
+      <header class="on-home bg-home text-white">
+        <div class="mx-auto flex max-w-[480px] items-center justify-between px-4 py-2">
+          <span class="text-[20px] font-bold">{t('app.title')}</span>
+          <TextButton onClick={() => setLang(lang === 'ru' ? 'kk' : 'ru')}>{t('app.switchLang')}</TextButton>
+        </div>
       </header>
-      <main class="mt-4">{renderScreen()}</main>
+      {screen === 'reason' && <CityPhoto t={t} />}
+      <main class="mx-auto max-w-[480px] px-4 pb-10 pt-4">
+        {renderScreen()}
+        {screen === 'reason' && <PhotoCredit t={t} />}
+      </main>
     </div>
   );
 }

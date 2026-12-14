@@ -8,7 +8,7 @@ body {
 
 /* Белая карточка на сером фоне. Без тени: хватает рамки. */
 .card {
-  @apply rounded-xl border border-line bg-white;
+  @apply rounded-xl border border-line bg-white text-ink;
 }
 
 /* Внутренняя линия вместо толстой рамки: карточка не меняет размер при выборе. */
@@ -21,6 +21,12 @@ button:focus-visible,
 a:focus-visible {
   outline: 3px solid #12323b;
   outline-offset: 2px;
+}
+
+/* На цветном фоне тёмная рамка фокуса не видна. */
+.on-home button:focus-visible,
+.on-home a:focus-visible {
+  outline-color: #fff;
 }
 
 h1:focus {
@@ -38,7 +44,7 @@ h1:focus {
 /* Полоса сравнения один раз вырастает слева направо. */
 .bar {
   transform-origin: left;
-  animation: bar-grow 200ms ease-out;
+  animation: bar-grow 700ms ease-out;
 }
 
 @keyframes bar-grow {

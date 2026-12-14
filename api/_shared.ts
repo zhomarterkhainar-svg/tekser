@@ -1,9 +1,6 @@
 // Файлы с подчёркиванием Vercel не превращает в функции.
 
-export const CODE_PATTERN = /^TKS-[2-9A-HJKMNP-Z]{4}$/;
-
-const reply = (status: number, extra: object = {}) =>
-  Response.json({ ok: status === 200, ...extra }, { status });
+const reply = (status: number) => Response.json({ ok: status === 200 }, { status });
 
 const LIMIT = 10;
 const WINDOW_MS = 60_000;
@@ -59,31 +56,19 @@ async function sendToTelegram(text: string): Promise<number> {
 
 type Body = Record<string, unknown>;
 
-/**
- * toText возвращает null, если в запросе что-то не так.
- * toExtra добавляет поля в успешный ответ, null значит «сервер не настроен».
- */
-export function telegramHandler(
-  toText: (body: Body) => string | null,
-  toExtra: (body: Body) => object | null = () => ({}),
-) {
+/** toText возвращает null, если в запросе что-то не так. */
+export function telegramHandler(toText: (body: Body) => string | null) {
   return {
     async fetch(request: Request): Promise<Response> {
       if (request.method !== 'POST') return reply(405);
-      // Чужой сайт не сможет слать записи браузерами своих посетителей: JSON без нашего разрешения браузер не пропустит.
+      // Чужой сайт не сможет слать жалобы браузерами своих посетителей: JSON без нашего разрешения браузер не пропустит.
       if (!request.headers.get('content-type')?.startsWith('application/json')) return reply(415);
       const body: unknown = await request.json().catch(() => null);
       if (typeof body !== 'object' || body === null) return reply(400);
       const text = toText(body as Body);
       if (text === null) return reply(400);
-      const extra = toExtra(body as Body);
-      if (extra === null) {
-        console.error('Не задан MEETING_URL');
-        return reply(503);
-      }
       if (tooMany(request)) return reply(429);
-      const status = await sendToTelegram(text);
-      return reply(status, status === 200 ? extra : {});
+      return reply(await sendToTelegram(text));
     },
   };
 }

@@ -1,10 +1,6 @@
 export interface Choice {
   value: string;
   label: string;
-  /** Вторая строка, например время встречи. */
-  detail?: string;
-  /** Третья строка мелко, например длительность встречи. */
-  note?: string;
 }
 
 interface ChoicesProps {
@@ -29,11 +25,7 @@ export function Choices({ items, selected, onPick, isStep }: ChoicesProps) {
               class={`card press flex min-h-[60px] w-full items-center gap-3 px-4 py-3 text-left ${isSelected ? 'card-selected' : ''}`}
               onClick={() => onPick(item.value)}
             >
-              <span class="flex-1">
-                <span class="block font-semibold">{item.label}</span>
-                {item.detail && <span class="block">{item.detail}</span>}
-                {item.note && <span class="mt-1 block text-[15px]">{item.note}</span>}
-              </span>
+              <span class="flex-1 font-semibold">{item.label}</span>
               {isStep ? (
                 <span class="h-2.5 w-2.5 shrink-0 rotate-45 border-r-2 border-t-2 border-ink" aria-hidden="true" />
               ) : (

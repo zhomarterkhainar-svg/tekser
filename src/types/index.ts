@@ -54,23 +54,12 @@ export interface CareerPath {
   source: Source;
 }
 
-export interface Mentor {
-  id: string;
-  titleKey: string;
-  field: FieldId;
-  /** О каких причинах человек может рассказать из своего опыта. */
-  reasons: ReasonId[];
-  /** Организация проверена командой. Без этого наставник не показывается. */
-  verified: boolean;
-  isTest: boolean;
-}
-
-/** Групповая встреча, которую наставник подтвердил заранее. */
-export interface Slot {
-  id: string;
-  mentorId: string;
-  startsAt: string;
-  minutes: number;
+/** Местная организация, куда студент звонит сам. Телефон только с официальной страницы. */
+export interface Contact {
+  nameKey: string;
+  addressKey: string;
+  phone: string;
+  source: Source;
 }
 
 export interface Dataset {
@@ -78,15 +67,14 @@ export interface Dataset {
   home: Place;
   city: Place;
   paths: CareerPath[];
-  mentors: Mentor[];
-  slots: Slot[];
+  contact: Contact;
 }
 
 // ---------- Результаты (src/logic) ----------
 
 /**
  * Нейтральные вердикты: продукт не уговаривает остаться.
- * askPerson: цифрами не проверить, нужен разговор.
+ * askPerson: цифрами не проверить, нужно спросить на месте.
  */
 export type Verdict = 'homeStronger' | 'close' | 'cityStronger' | 'askPerson' | 'noData';
 
@@ -115,35 +103,12 @@ export interface Analysis {
   weakest: ReasonCheck | null;
 }
 
-export type MatchReason = 'sameReason' | 'sameField';
+export type ReportKind = 'unsafe' | 'rude' | 'noAnswer' | 'other';
 
-export interface MentorMatch {
-  mentor: Mentor;
-  slots: Slot[];
-  score: number;
-  why: MatchReason[];
-}
-
-/** Всё, что уходит наставнику. Персональных данных здесь быть не должно. */
-export interface Booking {
-  code: string;
-  mentorId: string;
-  slotId: string;
-  questionKey: string;
-  lang: Lang;
-}
-
-export type ReportKind = 'unsafe' | 'rude' | 'noShow' | 'other';
-
-/** Жалоба на встречу. Код необязателен: пожаловаться можно и без записи. */
+/** Жалоба на контакт. Ничего, кроме вида, не отправляем. */
 export interface Report {
   kind: ReportKind;
-  code?: string;
 }
 
-/**
- * sent: сообщение дошло до чата координатора.
- * rejected: повтор не поможет, нужно выбрать другое время.
- * failed: сеть или сервер, можно нажать ещё раз.
- */
-export type SendResult = 'sent' | 'rejected' | 'failed';
+/** sent: сообщение дошло до чата координатора. failed: можно нажать ещё раз. */
+export type SendResult = 'sent' | 'failed';

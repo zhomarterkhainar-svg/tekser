@@ -4,7 +4,16 @@ import { SourceNote } from '../components/SourceNote';
 import { dataset } from '../data';
 import { about, number, thousands, type T } from '../locales';
 import { analyze } from '../logic';
-import type { Answers, PathSide } from '../types';
+import type { Answers, PathSide, Verdict } from '../types';
+
+/** Вывод окрашен в цвет города, у которого лучше. Если такого нет, цвет тёмный. */
+const VERDICT_BG: Record<Verdict, string> = {
+  homeStronger: 'bg-home',
+  cityStronger: 'bg-city',
+  close: 'bg-ink',
+  askPerson: 'bg-ink',
+  noData: 'bg-ink',
+};
 
 interface CheckProps {
   answers: Answers;
@@ -23,10 +32,12 @@ export function Check({ answers, t, onNext, onBack }: CheckProps) {
 
   return (
     <>
-      <p class="text-[15px]">{t('check.lead', { reason: t(`reason.${main.reason}`) })}</p>
-      <h1 tabIndex={-1} class="mt-2 text-[28px] font-bold leading-tight">
-        {t(`verdict.${main.verdict}`)}
-      </h1>
+      <div class={`rounded-xl px-4 pb-6 pt-4 text-white ${VERDICT_BG[main.verdict]}`}>
+        <p class="text-[15px]">{t('check.lead', { reason: t(`reason.${main.reason}`) })}</p>
+        <h1 tabIndex={-1} class="mt-2 text-[32px] font-bold leading-tight">
+          {t(`verdict.${main.verdict}`)}
+        </h1>
+      </div>
 
       {main.verdict === 'askPerson' && (
         <>
@@ -56,15 +67,18 @@ export function Check({ answers, t, onNext, onBack }: CheckProps) {
         <h2 class="text-[20px] font-bold">{t('check.paths')}</h2>
         <p class="mt-2 text-[15px]">{t('check.costsNote')}</p>
         <ul class="mt-4 space-y-4">
-          {paths.map(({ path, homeLeft, cityLeft }) => (
-            <li key={path.id} class="card p-4">
-              <h3 class="font-semibold">{t(path.titleKey)}</h3>
-              <div class="mt-2 grid grid-cols-2 gap-4">
-                <Side name={homeName} tone="home" side={path.home} left={homeLeft} t={t} />
-                <Side name={cityName} tone="city" side={path.city} left={cityLeft} t={t} />
-              </div>
-            </li>
-          ))}
+          {paths.map(({ path, homeLeft, cityLeft }) => {
+            const max = Math.max(path.home?.salary ?? 0, path.city?.salary ?? 0);
+            return (
+              <li key={path.id} class="card p-4">
+                <h3 class="font-semibold">{t(path.titleKey)}</h3>
+                <div class="mt-2 grid grid-cols-2 gap-4">
+                  <Side name={homeName} tone="home" side={path.home} left={homeLeft} max={max} t={t} />
+                  <Side name={cityName} tone="city" side={path.city} left={cityLeft} max={max} t={t} />
+                </div>
+              </li>
+            );
+          })}
         </ul>
         {main.home === null && (
           <div class="mt-4">
@@ -138,11 +152,13 @@ interface SideProps {
   tone: Tone;
   side: PathSide | null;
   left: number | null;
+  /** Большая из двух зарплат: полоса этого города во всю ширину. */
+  max: number;
   t: T;
 }
 
 /** Один город в карточке профессии: зарплата крупно, остаток ниже. */
-function Side({ name, tone, side, left, t }: SideProps) {
+function Side({ name, tone, side, left, max, t }: SideProps) {
   return (
     <div>
       <CityName name={name} tone={tone} />
@@ -151,6 +167,9 @@ function Side({ name, tone, side, left, t }: SideProps) {
           <p class="text-[22px] font-bold leading-tight tabular-nums">
             {about(side.salary)}
           </p>
+          <div class="my-2 h-2 rounded-full bg-track" aria-hidden="true">
+            <div class={`bar h-2 rounded-full ${TONE[tone].bg}`} style={{ width: `${(side.salary / max) * 100}%` }} />
+          </div>
           <p class="text-[15px] tabular-nums">
             {left < 0
               ? t('check.leftMinus', { sum: thousands(left) })
