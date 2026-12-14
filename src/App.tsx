@@ -70,8 +70,12 @@ export function App() {
   return (
     <div class={isQuestion ? 'on-home min-h-screen bg-home text-white' : ''}>
       <header class="on-home bg-home text-white">
-        <div class="mx-auto flex max-w-[480px] items-center justify-between px-4 py-2">
-          <span class="text-[20px] font-bold">{t('app.title')}</span>
+        <div class="mx-auto flex max-w-[480px] flex-wrap items-center justify-between gap-x-6 px-4 py-2 sm:max-w-[1100px] sm:py-3">
+          <span class="text-[20px] font-bold sm:text-[28px]">{t('app.title')}</span>
+          {/* На телефоне фраза под названием, на широком экране в одной строке с ним. */}
+          {screen === 'reason' && (
+            <p class="order-last w-full pb-1 sm:order-none sm:w-auto sm:flex-1 sm:pb-0 sm:text-[20px]">{t('app.tagline')}</p>
+          )}
           <TextButton onClick={() => setLang(lang === 'ru' ? 'kk' : 'ru')}>{t('app.switchLang')}</TextButton>
         </div>
       </header>
