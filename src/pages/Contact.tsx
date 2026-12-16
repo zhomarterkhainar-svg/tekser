@@ -4,7 +4,7 @@ import { Choices } from '../components/Choices';
 import { SourceNote } from '../components/SourceNote';
 import { dataset } from '../data';
 import type { T } from '../locales';
-import { askKeys, sendReport } from '../logic';
+import { askKeys, sendOrQueue, type ReportResult } from '../logic';
 import type { Answers, ReportKind } from '../types';
 
 const KINDS: ReportKind[] = ['noAnswer', 'rude', 'unsafe', 'other'];
@@ -72,13 +72,13 @@ export function Contact({ answers, t, onBack, onRestart }: ContactProps) {
 function ReportForm({ t }: { t: T }) {
   const [open, setOpen] = useState(false);
   const [kind, setKind] = useState<string>();
-  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'failed'>('idle');
+  const [status, setStatus] = useState<'idle' | 'sending' | ReportResult>('idle');
 
   async function report(value: string) {
     if (status === 'sending') return;
     setKind(value);
     setStatus('sending');
-    setStatus(await sendReport({ kind: value as ReportKind }));
+    setStatus(await sendOrQueue({ kind: value as ReportKind }));
   }
 
   return (
@@ -92,6 +92,7 @@ function ReportForm({ t }: { t: T }) {
       <p role="status" class={`mt-2 font-semibold ${status === 'failed' ? 'text-error' : ''}`}>
         {status === 'sending' && t('common.sending')}
         {status === 'sent' && t('report.sent')}
+        {status === 'queued' && t('report.queued')}
         {status === 'failed' && t('report.failed')}
       </p>
     </div>
