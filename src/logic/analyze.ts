@@ -76,6 +76,29 @@ export function checkReason(reason: ReasonId, answers: Answers, data: Dataset): 
   return { reason, verdict: verdictFor(gap), home, city, gap };
 }
 
+/** Цифры, которые студент вписал сам: зарплата и аренда в одном городе. */
+export interface OwnSide {
+  salary: number;
+  rent: number;
+}
+
+/**
+ * Сравнение по своим цифрам студента, тем же правилом 15%, что и по нашим данным.
+ * Считаем только в браузере: суммы никуда не уходят.
+ */
+export function compareOwn(home: OwnSide, city: OwnSide): ReasonCheck {
+  const homeLeft = home.salary - home.rent;
+  const cityLeft = city.salary - city.rent;
+  const gap = relativeGap(homeLeft, cityLeft);
+  return { reason: 'salary', verdict: verdictFor(gap), home: homeLeft, city: cityLeft, gap };
+}
+
+/** Средняя зарплата по профессиям сферы, где она известна. null, если не известна ни одна. */
+export function fieldSalary(paths: PathSide[]): number | null {
+  const known = paths.flatMap((p) => (p.salary === null ? [] : [p.salary]));
+  return known.length === 0 ? null : Math.round(average(known));
+}
+
 export function analyze(answers: Answers, data: Dataset): Analysis {
   const homeRent = monthlyRent(data.home, answers.housing);
   const cityRent = monthlyRent(data.city, answers.housing);

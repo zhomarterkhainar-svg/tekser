@@ -1,10 +1,13 @@
 import { MainButton, TextButton } from '../components/Buttons';
 import { CityName, TONE, type Tone } from '../components/City';
+import { OwnNumbers } from '../components/OwnNumbers';
 import { SourceNote } from '../components/SourceNote';
 import { dataset } from '../data';
 import { about, number, thousands, type T } from '../locales';
-import { analyze } from '../logic';
+import { analyze, fieldSalary, monthlyRent } from '../logic';
 import type { Answers, PathSide, Verdict } from '../types';
+
+const sides = (list: (PathSide | null)[]) => list.filter((side): side is PathSide => side !== null);
 
 /** Вывод окрашен в цвет города, у которого лучше. Если такого нет, цвет тёмный. */
 const VERDICT_BG: Record<Verdict, string> = {
@@ -100,6 +103,19 @@ export function Check({ answers, t, onNext, onBack }: CheckProps) {
           </div>
         )}
       </section>
+
+      {/* Жюри и студенты приходят со своими цифрами: любая профессия, своя аренда. */}
+      <OwnNumbers
+        start={{
+          homeSalary: fieldSalary(sides(paths.map((p) => p.path.home))),
+          homeRent: monthlyRent(dataset.home, answers.housing),
+          citySalary: fieldSalary(sides(paths.map((p) => p.path.city))),
+          cityRent: monthlyRent(dataset.city, answers.housing),
+        }}
+        homeName={homeName}
+        cityName={cityName}
+        t={t}
+      />
 
       <div class="mt-8">
         {main.verdict !== 'askPerson' && askButton}

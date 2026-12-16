@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { checkReason, monthlyRent, relativeGap } from '../src/logic/analyze';
+import { checkReason, compareOwn, fieldSalary, monthlyRent, relativeGap } from '../src/logic/analyze';
 import { analyze } from '../src/logic';
 import { answers, data, path, side } from './fixture';
 
@@ -66,5 +66,28 @@ describe('analyze', () => {
     const result = analyze(answers, partial);
     expect(result.paths[0]).toMatchObject({ homeLeft: null, cityLeft: 100 });
     expect(result.weakest).toBeNull();
+  });
+});
+
+describe('свои цифры студента', () => {
+  it('считает остаток после аренды и вывод по правилу 15%', () => {
+    expect(compareOwn({ salary: 300, rent: 100 }, { salary: 500, rent: 200 })).toMatchObject({
+      home: 200, city: 300, verdict: 'cityStronger',
+    });
+    expect(compareOwn({ salary: 300, rent: 100 }, { salary: 400, rent: 210 })).toMatchObject({
+      home: 200, city: 190, verdict: 'close',
+    });
+  });
+
+  it('аренда больше зарплаты: честный минус, без деления на ноль', () => {
+    expect(compareOwn({ salary: 100, rent: 150 }, { salary: 0, rent: 0 })).toMatchObject({
+      home: -50, city: 0, verdict: 'cityStronger',
+    });
+    expect(compareOwn({ salary: 0, rent: 0 }, { salary: 0, rent: 0 }).verdict).toBe('close');
+  });
+
+  it('средняя зарплата сферы только по известным зарплатам', () => {
+    expect(fieldSalary([side(200, 2), side(null, 1), side(301, 3)])).toBe(251);
+    expect(fieldSalary([side(null, 1)])).toBeNull();
   });
 });
