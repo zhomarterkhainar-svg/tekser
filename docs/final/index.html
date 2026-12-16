@@ -51,6 +51,12 @@
   .shots img { width: 300px; height: 330px; object-fit: cover; object-position: top; border-radius: 22px; border: 6px solid #0d2f33; display: block; }
   .shots p { font-size: 18px; margin-top: 10px; }
   .s3 .ask { margin-top: 24px; font-size: 23px; max-width: 1080px; }
+  .vs { display: grid; grid-template-columns: 300px 1fr 1fr; margin-top: 34px; font-size: 22px; }
+  .vs > div { padding: 16px 18px 16px 0; border-bottom: 1px solid var(--rule); }
+  .vs .hd { font-size: 17px; color: var(--muted); padding-top: 0; }
+  .vs .no { color: var(--city); }
+  .vs .us { font-weight: 700; color: var(--home); border-bottom: none; }
+  .vs .wide { grid-column: 2 / 4; }
   .s3 .foot { color: rgba(255,255,255,.75); border-color: rgba(255,255,255,.3); }
 
   /* 4. Схема и две колонки */
@@ -92,7 +98,7 @@
       <div class="num">3 904</div>
       <p>человека уехало из области Абай сверх тех, кто приехал, с января по июнь 2026 года</p>
     </div>
-    <div class="foot"><span>Акимат области Абай, gov.kz: прибыло 15 891, выбыло 19 795, отдельно по Семею и по возрасту цифр нет. tekser-five.vercel.app · github.com/zhomarterkhainar-svg/tekser</span><span>1/5</span></div>
+    <div class="foot"><span>Акимат области Абай, gov.kz: прибыло 15 891, выбыло 19 795, отдельно по Семею и по возрасту цифр нет. tekser-five.vercel.app · github.com/zhomarterkhainar-svg/tekser</span><span>1/6</span></div>
   </div>
 </section>
 
@@ -109,7 +115,7 @@
     <dt>Зарплаты</dt><dd>В акимате попросили настоящие. Теперь на сайте медианы по вакансиям для 12 профессий.</dd>
     <dt>Экран</dt><dd>Остаток после аренды на тесте не находили. Подписали суммы и поставили над цифрами кнопки разделов.</dd>
   </dl>
-  <div class="foot"><span>Интервью 12 и 13 декабря, тест 14 декабря. Собеседников нашли через знакомых, тест проводил один из нас, поэтому пилот проводим с незнакомыми студентами. Журналы: docs/journals.md</span><span>2/5</span></div>
+  <div class="foot"><span>Интервью 12 и 13 декабря, тест 14 декабря. Собеседников нашли через знакомых, тест проводил один из нас, поэтому пилот проводим с незнакомыми студентами. Журналы: docs/journals.md</span><span>2/6</span></div>
 </section>
 
 <section class="s3">
@@ -120,7 +126,19 @@
     <div><img src="../presentation/contact.png" alt=""><p>Телефон карьерного центра и что спросить</p></div>
   </div>
   <p class="ask">Назовите причину, сферу и жильё, и мы покажем это на сайте. Программисту выгоднее Астана, а электрику Семей. Если вашей профессии нет в списке, впишем вашу зарплату и аренду.</p>
-  <div class="foot"><span>tekser-five.vercel.app, без регистрации, на казахском и русском</span><span>3/5</span></div>
+  <div class="foot"><span>tekser-five.vercel.app, без регистрации, на казахском и русском</span><span>3/6</span></div>
+</section>
+
+<section>
+  <h1>Зарплаты показывают многие. Сколько останется после аренды и куда позвонить, никто</h1>
+  <div class="vs">
+    <div class="hd">Сервис</div><div class="hd">Что даёт</div><div class="hd">Чего нет нашему студенту</div>
+    <div>poiskraboty.kz, Kaspi Работа</div><div>Вакансии и зарплаты</div><div class="no">Остаток после аренды, сравнение городов</div>
+    <div>«Мансап компасы»</div><div>Выбор профессии, в основном школьникам</div><div class="no">Студент профессию уже выбрал, решает город</div>
+    <div>Numbeo</div><div>Стоимость жизни</div><div class="no">По Семею одна запись за год</div>
+    <div class="us">Тексер</div><div class="us wide">Остаток после аренды в Семее и Астане, свои цифры для любой профессии и звонок в карьерный центр Семея с готовыми вопросами</div>
+  </div>
+  <div class="foot"><span>Проверили 13.12.2026, готового сервиса для приезжего студента в Казахстане не нашли. Звонок добавили, потому что двое из четырёх ни разу не говорили с теми, кто работает в Семее.</span><span>4/6</span></div>
 </section>
 
 <section>
@@ -147,7 +165,7 @@
       <p>Код и тексты мы писали вместе с Claude Code. В самом сайте ИИ нет.</p>
     </div>
   </div>
-  <div class="foot"><span>Чего в демо нет: с карьерным центром мы не договаривались, часы его работы не проверяли, и звонил ли студент, сайт не знает.</span><span>4/5</span></div>
+  <div class="foot"><span>Чего в демо нет: с карьерным центром мы не договаривались, часы его работы не проверяли, и звонил ли студент, сайт не знает.</span><span>5/6</span></div>
 </section>
 
 <section class="s5">
@@ -166,7 +184,7 @@
       <div><b>Через 90 дней</b><p>Было 2 из 4, цель 80% в двух-трёх вузах и колледжах. Отчёт управлению</p></div>
     </div>
   </div>
-  <div class="foot"><span>Правила пилота: docs/pilot.md. Хостинг Vercel Pro, $20 в месяц по курсу 470 ₸, время координатора не считали.</span><span>5/5</span></div>
+  <div class="foot"><span>Правила пилота: docs/pilot.md. Хостинг Vercel Pro, $20 в месяц по курсу 470 ₸, время координатора не считали.</span><span>6/6</span></div>
 </section>
 
 </body>
