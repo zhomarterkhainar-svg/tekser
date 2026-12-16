@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Тексер: финал</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --ink: #12323b; --home: #0b6b6f; --city: #b4541a; --mist: #f3f6f6; --line: #d3dddf; --muted: #48636b; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  section { width: 1280px; height: 720px; padding: 52px 72px 44px; background: var(--mist); position: relative; overflow: hidden; break-after: page; display: flex; flex-direction: column; }
+  section:last-child { break-after: auto; }
+  .kicker { font-size: 16px; font-weight: 600; color: var(--home); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 10px; }
+  h1 { font-size: 40px; line-height: 1.15; letter-spacing: -0.01em; max-width: 1136px; }
+  p, li, td, th { font-size: 22px; line-height: 1.4; }
+  .body { flex: 1; margin-top: 28px; min-height: 0; }
+  .src { font-size: 14px; line-height: 1.4; color: var(--muted); max-width: 1050px; }
+  .n { position: absolute; right: 72px; bottom: 40px; font-size: 14px; color: var(--muted); }
+  .home { color: var(--home); } .city { color: var(--city); }
+  .cols { display: grid; gap: 48px; }
+  .big { font-size: 64px; font-weight: 700; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .big + p { margin-top: 10px; }
+  .stat + .stat { margin-top: 30px; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--line); }
+  th, td { text-align: left; padding: 10px 16px; border-bottom: 1px solid var(--line); vertical-align: top; font-size: 20px; }
+  th { font-weight: 600; } tr:last-child td { border-bottom: 0; }
+  b, strong { font-weight: 700; }
+  ul { list-style: none; } li { padding: 10px 0; border-top: 1px solid var(--line); } li:first-child { border-top: 0; padding-top: 0; }
+  q { quotes: '«' '»'; }
+  .todo { background: #ffe08a; padding: 0 6px; }
+  .team p + p { margin-top: 14px; }
+  .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; }
+  .shots img { width: 100%; height: 360px; object-fit: cover; object-position: top; border: 1px solid var(--line); border-radius: 12px; display: block; }
+  .shots p { margin-top: 12px; font-size: 19px; }
+  .live { margin-top: 22px; padding: 14px 20px; background: var(--home); color: #fff; border-radius: 10px; font-size: 22px; }
+  h2.sub { font-size: 22px; margin-bottom: 12px; }
+  .tight li { font-size: 20px; padding: 8px 0; }
+</style>
+</head>
+<body>
+
+<section>
+  <p class="kicker">1 · Кто мы и чья проблема</p>
+  <h1>Тексер: студент из другого города решает, остаться ли в Семее после учёбы</h1>
+  <div class="body cols" style="grid-template-columns:1.2fr 1fr">
+    <div class="team">
+      <p><b>Команда L0pht</b></p>
+      <p><b>Жомарт Ерқайнар</b>, капитан и техлид: расчёт, данные, сервер, тесты</p>
+      <p><b>Ержан Арнұр</b>, фронтенд: экраны, тексты на казахском и русском; интервью и тесты в Семее</p>
+      <p style="margin-top:30px"><b>Пользователь:</b> студент, который приехал учиться в Семей из другого города. Сравниваем Семей с Астаной: один из нас живёт в Семее, другой учится в Астане.</p>
+    </div>
+    <div>
+      <div class="big city">3 904</div>
+      <p>на столько больше человек уехало из области Абай, чем приехало, за январь–июнь 2026</p>
+      <p style="margin-top:30px"><b>Тексер</b> проверяет цифрами главную причину уехать и даёт вопросы для звонка в карьерный центр Семея. Не уговаривает остаться: уехать тоже нормальный выбор.</p>
+    </div>
+  </div>
+  <p class="src">Акимат области Абай, gov.kz: прибыло 15 891, выбыло 19 795. Отдельных цифр по Семею и по возрасту в источнике нет. Сайт: tekser-five.vercel.app · код: github.com/zhomarterkhainar-svg/tekser</p>
+  <span class="n">1</span>
+</section>
+
+<section>
+  <p class="kicker">2 · Что узнали и проверили</p>
+  <h1>Уезжать решили не все, но решают вслепую</h1>
+  <div class="body cols" style="grid-template-columns:1fr 1.3fr">
+    <div>
+      <div class="stat"><div class="big home">1 из 5</div><p>студентов твёрдо уезжает</p></div>
+      <div class="stat"><div class="big">2 из 4</div><p>назвали три карьерных пути в Семее с зарплатой по каждому</p></div>
+      <div class="stat"><div class="big city">1 из 3</div><p>на тесте нашёл, где после аренды остаётся больше</p></div>
+    </div>
+    <ul>
+      <li><b>Говорили:</b> пять приезжих студентов, представитель молодёжной политики акимата, преподаватель IT из Семея, преподаватель вуза из другой области. Тест с заданиями: трое студентов</li>
+      <li><b>Изменили вопрос:</b> <q>Почему ты думаешь уехать?</q> → <q>Что может подтолкнуть тебя уехать?</q>: большинство ещё не решило</li>
+      <li><b>Изменили данные:</b> вместо условных зарплат медианы по 12 профессиям из открытых вакансий, как просил акимат</li>
+      <li><b>Изменили экран:</b> подписи <q>Зарплата</q> и <q>После аренды</q>, разделы над цифрами</li>
+    </ul>
+  </div>
+  <p class="src">Интервью 12–13.12.2026, тест 14.12.2026. Собеседников нашли через знакомых, тест проводил участник команды. Поэтому после онлайн-этапа запустили пилот с незнакомыми студентами (слайд 5). Журналы: docs/journals.md</p>
+  <span class="n">2</span>
+</section>
+
+<section>
+  <p class="kicker">3 · Решение и демо</p>
+  <h1>Причина → проверка цифрами → звонок в Семей</h1>
+  <div class="body">
+    <div class="shots">
+      <div><img src="../presentation/q1.png" alt=""><p><b>Что может подтолкнуть уехать:</b> причина, сфера, жильё</p></div>
+      <div><img src="../presentation/check.png" alt=""><p><b>Семей и Астана рядом:</b> зарплата и остаток после аренды</p></div>
+      <div><img src="../presentation/contact.png" alt=""><p><b>Карьерный центр Семея:</b> телефон и готовые вопросы</p></div>
+    </div>
+    <p class="live">Назовите причину, сферу и жильё — покажем вживую. Программисту выгоднее Астана, электрику — Семей: сайт говорит как есть.</p>
+  </div>
+  <span class="n">3</span>
+</section>
+
+<section>
+  <p class="kicker">4 · Как устроено</p>
+  <h1>Расчёт в телефоне, данные со ссылками, о студенте не храним ничего</h1>
+  <div class="body cols" style="grid-template-columns:1fr 1fr">
+    <div>
+      <h2 class="sub">Данные</h2>
+      <ul>
+        <li><b>Зарплаты и вакансии:</b> медианы по объявлениям poiskraboty.kz и Kaspi Работа, 13.12.2026. Меньше трёх зарплат — не показываем</li>
+        <li><b>Аренда:</b> Krisha.kz в обзоре Finratings, ноябрь 2026</li>
+        <li><b>Телефон центра:</b> официальная страница enbek.kz</li>
+        <li><b>Стек:</b> Preact и TypeScript, одна функция Vercel, 30 тестов, 17 КБ кода</li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="sub">Защита несовершеннолетних</h2>
+      <ul>
+        <li><b>Не собираем:</b> нет регистрации, имени, телефона, геолокации, полей для текста и аналитики</li>
+        <li><b>На сервер уходит</b> только вид жалобы на контакт, координатору в Telegram</li>
+        <li><b>Заголовки сайта</b> запрещают чужие скрипты, камеру и микрофон</li>
+        <li><b>ИИ:</b> Claude Code помогал с кодом и текстами, внутри продукта ИИ нет</li>
+      </ul>
+    </div>
+  </div>
+  <p class="src">Ненастоящее в демо: договорённости с карьерным центром нет, часы его работы не проверены, звонил ли студент, сайт не знает.</p>
+  <span class="n">4</span>
+</section>
+
+<section>
+  <p class="kicker">5 · Пилот</p>
+  <h1>Метрика на три месяца: 80% называют три пути и зарплаты</h1>
+  <div class="body cols" style="grid-template-columns:1fr 1.1fr">
+    <ul class="tight">
+      <li><b>Кто готов:</b> отдел молодёжной политики области Абай назвал сервис полезным и попросил официальное письмо. Письмо пока не отправлено</li>
+      <li><b>Преподаватель IT вуза Семея</b> согласился провести пилот в своей группе, первая сессия 17.12</li>
+      <li><b>Стоимость:</b> ~9 400 ₸ в месяц, ~94 ₸ на студента при 100 пользователях. Первый месяц платит команда</li>
+      <li><b>Риски:</b> центр не берёт студентов → центр карьеры вуза; мало вакансий → обновляем раз в неделю; нет ответа управления → вузы напрямую</li>
+    </ul>
+    <div>
+      <h2 class="sub">После онлайн-этапа</h2>
+      <p>Правила пилота записаны 16.12, до результатов: незнакомые студенты, ответы дословно, вживую и в чате отдельно.</p>
+      <p class="todo" style="margin-top:12px">17.12: [N] человек, до сайта назвали [X] из [N], после — [Y] из [N]</p>
+      <table style="margin-top:22px">
+        <tr><th style="width:120px">Срок</th><th>Чем отчитываемся</th></tr>
+        <tr><td>30 дней</td><td>Исходный замер минимум у 30 студентов</td></tr>
+        <tr><td>90 дней</td><td>2 из 4 → 80% в двух-трёх вузах и колледжах, отчёт управлению</td></tr>
+      </table>
+    </div>
+  </div>
+  <p class="src">Правила пилота: docs/pilot.md. Цена: Vercel Pro, $20 в месяц по курсу 470 ₸, время координатора не включено.</p>
+  <span class="n">5</span>
+</section>
+
+</body>
+</html>
