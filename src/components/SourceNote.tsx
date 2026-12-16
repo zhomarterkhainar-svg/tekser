@@ -20,7 +20,7 @@ export function SourceNote({ sources, t }: SourceNoteProps) {
         return (
           <li key={source.label}>
             {source.url ? (
-              <a class="underline underline-offset-4" href={source.url} target="_blank" rel="noopener noreferrer">
+              <a class="block py-3 underline underline-offset-4" href={source.url} target="_blank" rel="noopener noreferrer">
                 {text}
               </a>
             ) : (

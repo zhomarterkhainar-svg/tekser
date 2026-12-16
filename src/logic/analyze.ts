@@ -96,7 +96,7 @@ export function compareOwn(home: OwnSide, city: OwnSide): ReasonCheck {
 /** Средняя зарплата по профессиям сферы, где она известна. null, если не известна ни одна. */
 export function fieldSalary(paths: PathSide[]): number | null {
   const known = paths.flatMap((p) => (p.salary === null ? [] : [p.salary]));
-  return known.length === 0 ? null : Math.round(average(known));
+  return known.length === 0 ? null : Math.round(average(known) / 1000) * 1000;
 }
 
 export function analyze(answers: Answers, data: Dataset): Analysis {

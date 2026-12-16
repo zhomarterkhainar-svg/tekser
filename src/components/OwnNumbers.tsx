@@ -20,13 +20,18 @@ function parse(value: string): number | null {
   return value.trim() === '' || !Number.isFinite(n) || n < 0 || n > 100_000_000 ? null : n;
 }
 
+/** 338000 → «338 000»: так сумму легче прочитать на телефоне. */
+function spaced(n: number): string {
+  return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+}
+
 /**
  * Свои цифры: зарплата, которую предложили, и аренда, которую нашёл.
  * Только числа, без свободного текста. Ничего не сохраняем и не отправляем.
  */
 export function OwnNumbers({ start, homeName, cityName, t }: OwnNumbersProps) {
   const [values, setValues] = useState<Values>(() => {
-    const text = (n: number | null) => (n === null ? '' : String(Math.round(n)));
+    const text = (n: number | null) => (n === null ? '' : spaced(n));
     return {
       homeSalary: text(start.homeSalary),
       homeRent: text(start.homeRent),
@@ -58,6 +63,11 @@ export function OwnNumbers({ start, homeName, cityName, t }: OwnNumbersProps) {
             const value = (e.target as HTMLInputElement).value.replace(/[^\d ]/g, '');
             setValues((old) => ({ ...old, [key]: value }));
           }}
+          onBlur={() => {
+            // Пробелы по разрядам ставим, когда поле отпустили: при вводе курсор не прыгает.
+            const value = parse(values[key]);
+            if (value !== null) setValues((old) => ({ ...old, [key]: spaced(value) }));
+          }}
         />
       </label>
     );
@@ -88,7 +98,10 @@ export function OwnNumbers({ start, homeName, cityName, t }: OwnNumbersProps) {
           <>
             <p class="text-[15px]">{t('own.left')}</p>
             <p class="font-semibold tabular-nums">
-              {homeName}: {left(result.home!)} · {cityName}: {left(result.city!)}
+              {homeName}: <span class="whitespace-nowrap">{left(result.home!)}</span>
+            </p>
+            <p class="font-semibold tabular-nums">
+              {cityName}: <span class="whitespace-nowrap">{left(result.city!)}</span>
             </p>
             <p class="mt-1 font-bold">{t(`own.${result.verdict}`)}</p>
           </>

@@ -87,7 +87,7 @@ describe('свои цифры студента', () => {
   });
 
   it('средняя зарплата сферы только по известным зарплатам', () => {
-    expect(fieldSalary([side(200, 2), side(null, 1), side(301, 3)])).toBe(251);
+    expect(fieldSalary([side(200_000, 2), side(null, 1), side(301_000, 3)])).toBe(251_000);
     expect(fieldSalary([side(null, 1)])).toBeNull();
   });
 });
