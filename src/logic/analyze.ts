@@ -98,9 +98,13 @@ export function comparePath(homeLeft: number | null, cityLeft: number | null): V
   return homeLeft === null || cityLeft === null ? 'noData' : verdictFor(relativeGap(homeLeft, cityLeft));
 }
 
-/** Средняя зарплата по профессиям сферы, где она известна. null, если не известна ни одна. */
-export function fieldSalary(paths: PathSide[]): number | null {
-  const known = paths.flatMap((p) => (p.salary === null ? [] : [p.salary]));
+/**
+ * Средняя зарплата по профессиям, где она известна в обоих городах, как в checkReason:
+ * иначе на одном экране были бы две разные суммы. null, если таких профессий нет.
+ */
+export function fieldSalary(paths: CareerPath[], place: 'home' | 'city'): number | null {
+  const paid = paths.filter((p): p is PaidPath => p.home?.salary != null && p.city?.salary != null);
+  const known = paid.map((p) => p[place].salary);
   return known.length === 0 ? null : Math.round(average(known) / 1000) * 1000;
 }
 

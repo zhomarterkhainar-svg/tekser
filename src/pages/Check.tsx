@@ -7,8 +7,6 @@ import { about, number, thousands, type T } from '../locales';
 import { analyze, comparePath, fieldSalary, monthlyRent } from '../logic';
 import type { Answers, PathSide, Verdict } from '../types';
 
-const sides = (list: (PathSide | null)[]) => list.filter((side): side is PathSide => side !== null);
-
 /** Вывод окрашен в цвет города, у которого лучше. Если такого нет, цвет тёмный. */
 const VERDICT_BG: Record<Verdict, string> = {
   homeStronger: 'bg-home',
@@ -108,9 +106,9 @@ export function Check({ answers, t, onNext, onBack }: CheckProps) {
       {/* Жюри и студенты приходят со своими цифрами: любая профессия, своя аренда. */}
       <OwnNumbers
         start={{
-          homeSalary: fieldSalary(sides(paths.map((p) => p.path.home))),
+          homeSalary: fieldSalary(paths.map((p) => p.path), 'home'),
           homeRent: monthlyRent(dataset.home, answers.housing),
-          citySalary: fieldSalary(sides(paths.map((p) => p.path.city))),
+          citySalary: fieldSalary(paths.map((p) => p.path), 'city'),
           cityRent: monthlyRent(dataset.city, answers.housing),
         }}
         homeName={homeName}

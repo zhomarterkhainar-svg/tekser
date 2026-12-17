@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { checkReason, compareOwn, comparePath, fieldSalary, monthlyRent, relativeGap } from '../src/logic/analyze';
+import { dataset } from '../src/data';
 import { analyze } from '../src/logic';
 import { answers, data, path, side } from './fixture';
 
@@ -101,8 +102,21 @@ describe('свои цифры студента', () => {
     expect(compareOwn({ salary: 0, rent: 0 }, { salary: 0, rent: 0 }).verdict).toBe('close');
   });
 
-  it('средняя зарплата сферы только по известным зарплатам', () => {
-    expect(fieldSalary([side(200_000, 2), side(null, 1), side(301_000, 3)])).toBe(251_000);
-    expect(fieldSalary([side(null, 1)])).toBeNull();
+  it('средняя зарплата сферы только по профессиям с зарплатой в обоих городах', () => {
+    const onlyCity = path('b', side(null, 1), side(900_000, 5));
+    const paths = [path('a', side(200_000, 2), side(400_000, 4)), onlyCity, path('c', side(301_000, 3), side(500_000, 4))];
+    expect(fieldSalary(paths, 'home')).toBe(251_000);
+    expect(fieldSalary(paths, 'city')).toBe(450_000);
+    expect(fieldSalary([onlyCity], 'city')).toBeNull();
+  });
+
+  it('на настоящих данных остаток внизу экрана тот же, что вверху', () => {
+    for (const field of ['it', 'health', 'education', 'engineering'] as const) {
+      const { main, paths } = analyze({ reason: 'salary', field, housing: 'rent' }, dataset);
+      const list = paths.map((p) => p.path);
+      // Внизу зарплата округлена до тысяч, поэтому разница до 500 ₸.
+      expect(Math.abs(fieldSalary(list, 'home')! - dataset.home.rent - main.home!), field).toBeLessThanOrEqual(500);
+      expect(Math.abs(fieldSalary(list, 'city')! - dataset.city.rent - main.city!), field).toBeLessThanOrEqual(500);
+    }
   });
 });
