@@ -5,7 +5,7 @@ import { Footer } from './components/Footer';
 import { translator } from './locales';
 import { Check } from './pages/Check';
 import { Contact } from './pages/Contact';
-import { Info, type InfoId } from './pages/Info';
+import { Info, INFO_PAGES, type InfoId } from './pages/Info';
 import { QUESTION_ORDER, Questions, type QuestionId } from './pages/Questions';
 import type { Answers, Lang } from './types';
 
@@ -18,19 +18,27 @@ export function App() {
   const [answers, setAnswers] = useState<Partial<Answers>>({});
   const view = info ?? screen;
   const shown = useRef<Screen | InfoId>(view);
+  const scrollBack = useRef(0);
   const t = translator(lang);
 
   useEffect(() => {
     document.documentElement.lang = lang;
   }, [lang]);
 
-  // При смене экрана наверх и фокус на заголовок. На первом показе не трогаем.
+  // При смене экрана наверх и фокус на заголовок, после документа туда, где студент был. На первом показе не трогаем.
   useEffect(() => {
     if (shown.current === view) return;
+    const isBack = shown.current in INFO_PAGES && info === null;
     shown.current = view;
-    window.scrollTo(0, 0);
-    document.querySelector<HTMLElement>('main:not([hidden]) h1')?.focus();
+    document.querySelector<HTMLElement>('main:not([hidden]) h1')?.focus({ preventScroll: true });
+    window.scrollTo(0, isBack ? scrollBack.current : 0);
   }, [view]);
+
+  function openInfo(id: InfoId) {
+    // Из документа в документ: место на экране уже запомнили.
+    if (info === null) scrollBack.current = window.scrollY;
+    setInfo(id);
+  }
 
   function answer(id: QuestionId, value: string) {
     setAnswers({ ...answers, [id]: value });
@@ -94,7 +102,7 @@ export function App() {
         {renderScreen()}
         {screen === 'reason' && <PhotoCredit t={t} />}
       </main>
-      <Footer t={t} onOpen={setInfo} />
+      <Footer t={t} onOpen={openInfo} />
     </div>
   );
 }
