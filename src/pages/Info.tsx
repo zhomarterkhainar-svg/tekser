@@ -4,12 +4,15 @@ import { shortDate, type T } from '../locales';
 export type InfoId = 'privacy' | 'terms' | 'about';
 
 /** Страницы внизу сайта и сколько в каждой разделов. Тексты лежат в переводах: privacy.1.title, privacy.1.text. */
-export const INFO_PAGES: Record<InfoId, number> = { privacy: 6, terms: 5, about: 4 };
+export const INFO_PAGES: Record<InfoId, number> = { privacy: 7, terms: 5, about: 4 };
 
 /** Меняем вместе с текстом политики или условий. */
 const UPDATED = '2026-12-17';
 
 const REPO = 'https://github.com/zhomarterkhainar-svg/tekser';
+
+/** Общая почта команды. */
+const EMAIL = 'tekserteam@gmail.com';
 
 /** Конфиденциальность, условия и сведения о проекте. Пишем только то, что код делает на самом деле. */
 export function Info({ id, t, onClose }: { id: InfoId; t: T; onClose: () => void }) {
@@ -34,9 +37,8 @@ export function Info({ id, t, onClose }: { id: InfoId; t: T; onClose: () => void
           {t('info.repo')}
         </a>
       )}
-      {/* Вопросы принимаем публично: почту или телефон студента не просим. */}
-      <a class="mt-4 block py-3 underline underline-offset-4" href={`${REPO}/issues`} target="_blank" rel="noopener noreferrer">
-        {t('info.ask')}
+      <a class="mt-4 block py-3 underline underline-offset-4" href={`mailto:${EMAIL}`}>
+        {t('info.ask', { email: EMAIL })}
       </a>
       <div class="mt-4">
         <MainButton onClick={onClose}>{t('info.close')}</MainButton>
