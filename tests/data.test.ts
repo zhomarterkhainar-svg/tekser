@@ -3,6 +3,7 @@ import { dataset } from '../src/data';
 import kk from '../src/locales/kk.json';
 import ru from '../src/locales/ru.json';
 import { analyze, askKeys } from '../src/logic';
+import { INFO_PAGES } from '../src/pages/Info';
 import type { FieldId, ReasonId, Verdict } from '../src/types';
 
 // Record заставляет TypeScript проверить, что ни одно значение не забыто.
@@ -30,6 +31,11 @@ describe('словари', () => {
       ...reasons.flatMap((r) => [`reason.${r}`, ...askKeys(r)]),
       ...fields.map((f) => `field.${f}`),
       ...verdicts.map((v) => `verdict.${v}`),
+      ...Object.entries(INFO_PAGES).flatMap(([id, count]) => [
+        `footer.${id}`,
+        `${id}.title`,
+        ...Array.from({ length: count }, (_, i) => [`${id}.${i + 1}.title`, `${id}.${i + 1}.text`]).flat(),
+      ]),
     ];
     expect(needed.filter((key) => !(key in ru))).toEqual([]);
   });
