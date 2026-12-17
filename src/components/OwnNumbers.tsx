@@ -41,7 +41,10 @@ export function OwnNumbers({ start, homeName, cityName, t }: OwnNumbersProps) {
   });
 
   const n = (key: Key) => parse(values[key]);
-  const ready = (['homeSalary', 'homeRent', 'citySalary', 'cityRent'] as Key[]).every((key) => n(key) !== null);
+  const numbers = (['homeSalary', 'homeRent', 'citySalary', 'cityRent'] as Key[]).map(n);
+  // «250» вместо «250 000»: вывод по такой сумме был бы ложным. Ноль оставляем: жильё бывает бесплатным.
+  const tooSmall = numbers.some((value) => value !== null && value > 0 && value < 1000);
+  const ready = !tooSmall && numbers.every((value) => value !== null);
   const result = ready
     ? compareOwn({ salary: n('homeSalary')!, rent: n('homeRent')! }, { salary: n('citySalary')!, rent: n('cityRent')! })
     : null;
@@ -106,7 +109,7 @@ export function OwnNumbers({ start, homeName, cityName, t }: OwnNumbersProps) {
             <p class="mt-1 font-bold">{t(`own.${result.verdict}`)}</p>
           </>
         ) : (
-          <p class="text-[15px]">{t('own.fill')}</p>
+          <p class="text-[15px]">{t(tooSmall ? 'own.tooSmall' : 'own.fill')}</p>
         )}
       </div>
     </section>

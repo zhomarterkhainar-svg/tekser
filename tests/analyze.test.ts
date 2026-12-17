@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { checkReason, compareOwn, fieldSalary, monthlyRent, relativeGap } from '../src/logic/analyze';
+import { checkReason, compareOwn, comparePath, fieldSalary, monthlyRent, relativeGap } from '../src/logic/analyze';
 import { analyze } from '../src/logic';
 import { answers, data, path, side } from './fixture';
 
@@ -50,6 +50,21 @@ describe('checkReason', () => {
     expect(checkReason('salary', answers, noSalary)).toMatchObject({ verdict: 'noData', home: null });
     expect(checkReason('jobs', answers, noSalary)).toMatchObject({ home: 2, city: 1 });
     expect(analyze(answers, noSalary).paths[0]).toMatchObject({ homeLeft: null, cityLeft: 100 });
+  });
+});
+
+describe('comparePath', () => {
+  it('называет город, где после аренды остаётся больше', () => {
+    // Программист, один: 60 000 и 408 000. На пилоте студент прочитал это наоборот.
+    expect(comparePath(60_000, 408_000)).toBe('cityStronger');
+    expect(comparePath(150_000, 70_000)).toBe('homeStronger');
+    expect(comparePath(250_000, 270_000)).toBe('close');
+    expect(comparePath(20_000, -12_000)).toBe('homeStronger');
+  });
+
+  it('без зарплаты в одном из городов вывода нет', () => {
+    expect(comparePath(null, 135_000)).toBe('noData');
+    expect(comparePath(135_000, null)).toBe('noData');
   });
 });
 

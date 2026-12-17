@@ -93,6 +93,11 @@ export function compareOwn(home: OwnSide, city: OwnSide): ReasonCheck {
   return { reason: 'salary', verdict: verdictFor(gap), home: homeLeft, city: cityLeft, gap };
 }
 
+/** Вывод для одной профессии: где после аренды остаётся больше. Нет зарплаты в одном из городов: noData. */
+export function comparePath(homeLeft: number | null, cityLeft: number | null): Verdict {
+  return homeLeft === null || cityLeft === null ? 'noData' : verdictFor(relativeGap(homeLeft, cityLeft));
+}
+
 /** Средняя зарплата по профессиям сферы, где она известна. null, если не известна ни одна. */
 export function fieldSalary(paths: PathSide[]): number | null {
   const known = paths.flatMap((p) => (p.salary === null ? [] : [p.salary]));

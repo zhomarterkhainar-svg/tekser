@@ -4,7 +4,7 @@ import { OwnNumbers } from '../components/OwnNumbers';
 import { SourceNote } from '../components/SourceNote';
 import { dataset } from '../data';
 import { about, number, thousands, type T } from '../locales';
-import { analyze, fieldSalary, monthlyRent } from '../logic';
+import { analyze, comparePath, fieldSalary, monthlyRent } from '../logic';
 import type { Answers, PathSide, Verdict } from '../types';
 
 const sides = (list: (PathSide | null)[]) => list.filter((side): side is PathSide => side !== null);
@@ -89,6 +89,7 @@ export function Check({ answers, t, onNext, onBack }: CheckProps) {
             return (
               <li key={path.id} class="card p-4">
                 <h3 class="font-semibold">{t(path.titleKey)}</h3>
+                <PathVerdict homeLeft={homeLeft} cityLeft={cityLeft} homeName={homeName} cityName={cityName} t={t} />
                 <div class="mt-2 grid grid-cols-2 gap-4">
                   <Side name={homeName} tone="home" side={path.home} left={homeLeft} max={max} t={t} />
                   <Side name={cityName} tone="city" side={path.city} left={cityLeft} max={max} t={t} />
@@ -174,6 +175,33 @@ function Shortage({ sum, t }: { sum: string; t: T }) {
       {sum}
       {after && <span class="text-[17px] font-semibold"> {after}</span>}
     </>
+  );
+}
+
+interface PathVerdictProps {
+  homeLeft: number | null;
+  cityLeft: number | null;
+  homeName: string;
+  cityName: string;
+  t: T;
+}
+
+/** Вывод словами над цифрами: на пилоте один студент прочитал их наоборот, другой принял зарплату Астаны за семейскую. */
+function PathVerdict({ homeLeft, cityLeft, homeName, cityName, t }: PathVerdictProps) {
+  if (homeLeft === null || cityLeft === null) {
+    const missing = [homeLeft === null && homeName, cityLeft === null && cityName].filter(Boolean).join(', ');
+    return <p class="mt-1 font-bold">{t('path.noCompare', { city: missing })}</p>;
+  }
+  if (homeLeft === cityLeft) return <p class="mt-1 font-bold">{t('path.same')}</p>;
+
+  const verdict = comparePath(homeLeft, cityLeft);
+  const color = verdict === 'homeStronger' ? TONE.home.text : verdict === 'cityStronger' ? TONE.city.text : '';
+  const more = t(homeLeft > cityLeft ? 'path.homeMore' : 'path.cityMore', { sum: thousands(homeLeft - cityLeft) });
+  return (
+    <p class={`mt-1 font-bold ${color}`}>
+      {verdict === 'close' && `${t('path.close')} `}
+      {more}
+    </p>
   );
 }
 
