@@ -4,7 +4,7 @@ import { join, relative, resolve } from 'node:path';
 import preact from '@preact/preset-vite';
 import { defineConfig, type Plugin } from 'vitest/config';
 
-/** Все файлы сборки, кроме самого sw.js: их телефон сохранит при первом заходе. */
+/** Все файлы сборки. Телефон сохранит их при первом заходе, кроме sw.js и картинки для превью ссылки. */
 function listFiles(dir: string): string[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
     const path = join(dir, entry.name);
@@ -29,7 +29,7 @@ function offline(): Plugin {
     closeBundle() {
       const files = listFiles(outDir)
         .map((path) => '/' + relative(outDir, path).replace(/\\/g, '/'))
-        .filter((url) => url !== '/sw.js' && !url.endsWith('.map'))
+        .filter((url) => url !== '/sw.js' && url !== '/preview.jpg' && !url.endsWith('.map'))
         .sort();
       const template = readFileSync(resolve(root, 'scripts/sw-template.js'), 'utf8');
       const hash = createHash('sha256').update(template);
