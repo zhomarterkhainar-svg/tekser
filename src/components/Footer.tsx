@@ -1,6 +1,7 @@
 import type { T } from '../locales';
 import { INFO_PAGES, type InfoId } from '../pages/Info';
 import { TextButton } from './Buttons';
+import { Install } from './Install';
 
 /** Низ сайта на каждом экране: кто сделал и ссылки на документы. */
 export function Footer({ t, onOpen }: { t: T; onOpen: (id: InfoId) => void }) {
@@ -15,6 +16,7 @@ export function Footer({ t, onOpen }: { t: T; onOpen: (id: InfoId) => void }) {
             </TextButton>
           ))}
         </nav>
+        <Install t={t} />
       </div>
     </footer>
   );
