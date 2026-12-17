@@ -1,4 +1,5 @@
-import { MainButton } from '../components/Buttons';
+import { useState } from 'preact/hooks';
+import { MainButton, TextButton } from '../components/Buttons';
 import { shortDate, type T } from '../locales';
 
 export type InfoId = 'privacy' | 'terms' | 'about';
@@ -40,9 +41,33 @@ export function Info({ id, t, onClose }: { id: InfoId; t: T; onClose: () => void
       <a class="mt-4 block py-3 underline underline-offset-4" href={`mailto:${EMAIL}`}>
         {t('info.ask', { email: EMAIL })}
       </a>
+      <CopyEmail t={t} />
       <div class="mt-4">
         <MainButton onClick={onClose}>{t('info.close')}</MainButton>
       </div>
+    </>
+  );
+}
+
+/** На компьютере без почтовой программы ссылка на письмо не открывается, поэтому адрес можно скопировать. */
+function CopyEmail({ t }: { t: T }) {
+  const [status, setStatus] = useState<'copied' | 'copyFailed' | null>(null);
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setStatus('copied');
+    } catch {
+      setStatus('copyFailed');
+    }
+  }
+
+  return (
+    <>
+      <TextButton onClick={copy}>{t('info.copy')}</TextButton>
+      <p role="status" class="text-[15px] font-semibold">
+        {status && t(`info.${status}`)}
+      </p>
     </>
   );
 }
