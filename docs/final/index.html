@@ -47,8 +47,9 @@
 
   /* 3. Демо на цвете Семея */
   .s3 { background: var(--home); color: #fff; }
-  .shots { display: grid; grid-template-columns: repeat(3, 300px); justify-content: space-between; margin-top: 30px; }
-  .shots img { width: 300px; height: 330px; object-fit: cover; object-position: top; border-radius: 22px; border: 6px solid #0d2f33; display: block; }
+  .shots { display: grid; grid-template-columns: repeat(3, 264px) 250px; justify-content: space-between; margin-top: 30px; }
+  .shots img { width: 264px; height: 330px; object-fit: cover; object-position: top; border-radius: 22px; border: 6px solid #0d2f33; display: block; }
+  .shots .qr { width: 250px; height: 250px; margin-top: 80px; border: 0; border-radius: 12px; }
   .shots p { font-size: 18px; margin-top: 10px; }
   .s3 .ask { margin-top: 24px; font-size: 23px; max-width: 1080px; }
   .vs { display: grid; grid-template-columns: 300px 1fr 1fr; margin-top: 34px; font-size: 22px; }
@@ -124,6 +125,7 @@
     <div><img src="../presentation/q1.png" alt=""><p>Три вопроса: причина, сфера и как будешь жить</p></div>
     <div><img src="../presentation/check.png" alt=""><p>Зарплата и остаток после аренды в Семее и Астане</p></div>
     <div><img src="../presentation/contact.png" alt=""><p>Телефон карьерного центра и что спросить</p></div>
+    <div><img class="qr" src="qr.svg" alt="QR-код: tekser-five.vercel.app"><p>Откройте сайт на своём телефоне</p></div>
   </div>
   <p class="ask">Назовите причину, сферу и жильё, и мы покажем это на сайте. Программисту выгоднее Астана, а электрику Семей. Если вашей профессии нет в списке, впишем вашу зарплату и аренду.</p>
   <div class="foot"><span>tekser-five.vercel.app, без регистрации, на казахском и русском</span><span>3/6</span></div>
